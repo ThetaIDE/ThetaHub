@@ -1,0 +1,87 @@
+{
+  "id": "dehb",
+  "name": "DEHB",
+  "kind": "tuner",
+  "version": "0.1.0",
+  "description": "Local differential evolution Hyperband for Theta transition-budget runners.",
+  "storage_version": 3,
+  "api_version": 1,
+  "dependencies": {
+    "pip": [
+      "dehb>=0.1.2,<0.2",
+      "ConfigSpace>=1,<2",
+      "pyarrow>=16.1,<24",
+      "numpy>=1.24,<2"
+    ],
+    "components": []
+  },
+  "capabilities": [
+    {
+      "id": "dehb",
+      "kind": "tuner",
+      "entry_point": "component.py:Tuner",
+      "contribution_api": 1,
+      "contributions": [
+        {
+          "id": "configure",
+          "slot": "configuration.tuning",
+          "availability": "enabled",
+          "label": "Hyperparameter Sweep"
+        },
+        {
+          "id": "parameters",
+          "slot": "configuration.parameter_sweeps",
+          "availability": "ready",
+          "label": "Parameter search space"
+        },
+        {
+          "id": "study",
+          "slot": "monitor.tuning",
+          "availability": "ready",
+          "label": "Tuning study"
+        }
+      ],
+      "tuning_features": {
+        "objective_modes": [
+          "metric"
+        ],
+        "pruning": false
+      },
+      "readiness": {
+        "distributions": [
+          "dehb",
+          "ConfigSpace",
+          "pyarrow"
+        ]
+      }
+    }
+  ],
+  "payload": {
+    "implementations": [
+      "component.py"
+    ],
+    "configs": {
+      "hydra/sweeper/dehb.yaml": "configs/hydra/sweeper/dehb.yaml"
+    },
+    "resources": []
+  },
+  "exports": {
+    "hydra_sweeper": "component.py:Sweeper"
+  },
+  "compatibility": {
+    "sdk": ">=3.5,<4"
+  },
+  "releases": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/dehb-0.1.0.zip",
+      "sha256": "ee6d92ffe282204842b0eaa015bf2e70f06a36571b15fe27d3a82e7aef5a02a3",
+      "published_at": "2026-11-30T15:17:40.357869+00:00",
+      "size_bytes": 4011
+    }
+  },
+  "author": {
+    "name": "Theta-IDE Team"
+  },
+  "repository": "https://github.com/ThetaIDE/theta-plugins"
+}

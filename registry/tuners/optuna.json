@@ -2,7 +2,7 @@
   "id": "optuna",
   "name": "Optuna tuner",
   "kind": "tuner",
-  "version": "1.2.0",
+  "version": "1.3.1",
   "description": "Hyperparameter sweeps with Optuna: metric or objective-component studies, pruning, parallel and remote trials, and a study monitor.",
   "author": {
     "name": "Theta-IDE Team"
@@ -55,8 +55,8 @@
           "component"
         ],
         "pruning": true,
-        "pruning_objectives": false,
-        "pruning_repeated_runs": false
+        "pruning_objectives": true,
+        "pruning_repeated_runs": true
       }
     }
   ],
@@ -84,6 +84,13 @@
     "hydra_sweeper": "sweeper.py:ThetaOptunaSweeper"
   },
   "releases": {
+    "1.3.1": {
+      "tag": "v1.3.1",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/optuna-1.3.1.zip",
+      "sha256": "8239e14cecd149c1469bfd7cc8516cdf91d1ed1c1c7ab5a6575a2c0cb50bd4ef",
+      "published_at": "2026-11-30T15:17:40.357869+00:00",
+      "size_bytes": 25471
+    },
     "1.2.0": {
       "tag": "v1.2.0",
       "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/optuna-1.2.0.zip",

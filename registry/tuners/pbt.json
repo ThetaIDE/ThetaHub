@@ -1,0 +1,75 @@
+{
+  "id": "pbt",
+  "name": "Population-Based Training",
+  "kind": "tuner",
+  "version": "0.1.0",
+  "description": "Local synchronous population-based training for compatible Theta runners.",
+  "storage_version": 3,
+  "api_version": 1,
+  "dependencies": {
+    "pip": [],
+    "components": []
+  },
+  "capabilities": [
+    {
+      "id": "pbt",
+      "kind": "tuner",
+      "entry_point": "component.py:Tuner",
+      "contribution_api": 1,
+      "contributions": [
+        {
+          "id": "configure",
+          "slot": "configuration.tuning",
+          "availability": "enabled",
+          "label": "Hyperparameter Sweep"
+        },
+        {
+          "id": "parameters",
+          "slot": "configuration.parameter_sweeps",
+          "availability": "ready",
+          "label": "Parameter search space"
+        },
+        {
+          "id": "study",
+          "slot": "monitor.tuning",
+          "availability": "ready",
+          "label": "Tuning study"
+        }
+      ],
+      "tuning_features": {
+        "objective_modes": [
+          "metric"
+        ],
+        "pruning": false
+      }
+    }
+  ],
+  "payload": {
+    "implementations": [
+      "component.py"
+    ],
+    "configs": {
+      "hydra/sweeper/pbt.yaml": "configs/hydra/sweeper/pbt.yaml"
+    },
+    "resources": []
+  },
+  "exports": {
+    "hydra_sweeper": "component.py:Sweeper"
+  },
+  "compatibility": {
+    "sdk": ">=3.5,<4"
+  },
+  "releases": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/pbt-0.1.0.zip",
+      "sha256": "2b204c580571e18a0c7aacf695a5ea6308e6461f342be4c93d71b7f1755e09b7",
+      "published_at": "2026-11-30T15:17:40.357869+00:00",
+      "size_bytes": 3572
+    }
+  },
+  "author": {
+    "name": "Theta-IDE Team"
+  },
+  "repository": "https://github.com/ThetaIDE/theta-plugins"
+}

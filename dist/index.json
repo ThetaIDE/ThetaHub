@@ -1,8 +1,8 @@
 {
   "$schema": "https://hub.thetaide.org/schemas/component-v1.json",
   "version": "1.0",
-  "updated_at": "2026-11-25T23:28:12.484703+00:00",
-  "count": 34,
+  "updated_at": "2026-11-30T15:17:56.224249+00:00",
+  "count": 37,
   "components": [
     {
       "id": "clinical-timeseries-data",
@@ -1512,6 +1512,54 @@
       }
     },
     {
+      "id": "hpo",
+      "name": "HPO Pendulum examples",
+      "description": "DEHB fixed search, PPO schedule replay, and population-based training on Pendulum-v1.",
+      "kind": "experiment",
+      "version": "0.1.0",
+      "storage_version": 3,
+      "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.5,<4"
+      },
+      "dependencies": {
+        "components": [
+          {
+            "id": "sb3-suite",
+            "version": ">=2.3,<3"
+          },
+          "dehb",
+          "pbt",
+          "gym_classic_control",
+          "dnn"
+        ],
+        "pip": []
+      },
+      "capabilities": [],
+      "payload": {
+        "implementations": [],
+        "resources": [],
+        "configs": {
+          "experiment/HPO/dehb_pendulum.yaml": "configs/experiment/HPO/dehb_pendulum.yaml",
+          "experiment/HPO/pbt_pendulum.yaml": "configs/experiment/HPO/pbt_pendulum.yaml",
+          "experiment/HPO/ppo_replay_pendulum.yaml": "configs/experiment/HPO/ppo_replay_pendulum.yaml"
+        }
+      },
+      "releases": {
+        "0.1.0": {
+          "tag": "v0.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/hpo-0.1.0.zip",
+          "sha256": "e39b00afe8120283f3d2b93ccd66d85cf5cd6fd116d375c3e838f8b87fafc2f0",
+          "published_at": "2026-11-30T15:17:40.357869+00:00",
+          "size_bytes": 2305
+        }
+      },
+      "author": {
+        "name": "Theta-IDE Team"
+      },
+      "repository": "https://github.com/ThetaIDE/theta-plugins"
+    },
+    {
       "id": "robotics",
       "name": "Robotics Continuous Control Experiments",
       "kind": "experiment",
@@ -1963,7 +2011,7 @@
       "id": "sb3-suite",
       "name": "Stable-Baselines3 Suite",
       "kind": "method",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "description": "Standard reinforcement learning algorithms (PPO, DQN, A2C, SAC) powered by Stable-Baselines3.",
       "author": "DLR-RM & SB3 Contributors",
       "tags": [
@@ -1977,7 +2025,7 @@
       "api_version": 1,
       "dependencies": {
         "pip": [
-          "stable-baselines3",
+          "stable-baselines3>=2.9,<2.10",
           "gymnasium",
           "shimmy"
         ],
@@ -2153,6 +2201,11 @@
               "config": "dataset_path",
               "present": false
             }
+          ],
+          "preflight": "execution_hooks.py:ppo_preflight",
+          "tuning_profile_hook": "execution_hooks.py:ppo_tuning_profile",
+          "provides": [
+            "dynamic_configuration.v1"
           ]
         },
         {
@@ -2214,7 +2267,8 @@
           "monitor_catalog.py",
           "sb3_monitoring.py",
           "sb3_runner.py",
-          "theta_sb3_policy.py"
+          "theta_sb3_policy.py",
+          "ppo_dynamic.py"
         ],
         "resources": [
           "requirements.txt"
@@ -2405,6 +2459,10 @@
                 "enum": [
                   "sb3"
                 ]
+              },
+              "ent_coef": {
+                "type": "number",
+                "minimum": 0
               }
             }
           },
@@ -2468,9 +2526,19 @@
           }
         }
       },
+      "compatibility": {
+        "sdk": ">=3.5,<4"
+      },
       "repository": "https://github.com/DLR-RM/stable-baselines3",
       "license": "MIT",
       "releases": {
+        "2.3.0": {
+          "tag": "v2.3.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.3.0.zip",
+          "sha256": "0d20546738c381c81411400d81344c6ed03277095d342ee42c5925bdba797b9e",
+          "published_at": "2026-11-30T15:17:40.357869+00:00",
+          "size_bytes": 27203
+        },
         "2.1.0": {
           "tag": "v2.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.1.0.zip",
@@ -4895,10 +4963,97 @@
       }
     },
     {
+      "id": "dehb",
+      "name": "DEHB",
+      "kind": "tuner",
+      "version": "0.1.0",
+      "description": "Local differential evolution Hyperband for Theta transition-budget runners.",
+      "storage_version": 3,
+      "api_version": 1,
+      "dependencies": {
+        "pip": [
+          "dehb>=0.1.2,<0.2",
+          "ConfigSpace>=1,<2",
+          "pyarrow>=16.1,<24",
+          "numpy>=1.24,<2"
+        ],
+        "components": []
+      },
+      "capabilities": [
+        {
+          "id": "dehb",
+          "kind": "tuner",
+          "entry_point": "component.py:Tuner",
+          "contribution_api": 1,
+          "contributions": [
+            {
+              "id": "configure",
+              "slot": "configuration.tuning",
+              "availability": "enabled",
+              "label": "Hyperparameter Sweep"
+            },
+            {
+              "id": "parameters",
+              "slot": "configuration.parameter_sweeps",
+              "availability": "ready",
+              "label": "Parameter search space"
+            },
+            {
+              "id": "study",
+              "slot": "monitor.tuning",
+              "availability": "ready",
+              "label": "Tuning study"
+            }
+          ],
+          "tuning_features": {
+            "objective_modes": [
+              "metric"
+            ],
+            "pruning": false
+          },
+          "readiness": {
+            "distributions": [
+              "dehb",
+              "ConfigSpace",
+              "pyarrow"
+            ]
+          }
+        }
+      ],
+      "payload": {
+        "implementations": [
+          "component.py"
+        ],
+        "configs": {
+          "hydra/sweeper/dehb.yaml": "configs/hydra/sweeper/dehb.yaml"
+        },
+        "resources": []
+      },
+      "exports": {
+        "hydra_sweeper": "component.py:Sweeper"
+      },
+      "compatibility": {
+        "sdk": ">=3.5,<4"
+      },
+      "releases": {
+        "0.1.0": {
+          "tag": "v0.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/dehb-0.1.0.zip",
+          "sha256": "ee6d92ffe282204842b0eaa015bf2e70f06a36571b15fe27d3a82e7aef5a02a3",
+          "published_at": "2026-11-30T15:17:40.357869+00:00",
+          "size_bytes": 4011
+        }
+      },
+      "author": {
+        "name": "Theta-IDE Team"
+      },
+      "repository": "https://github.com/ThetaIDE/theta-plugins"
+    },
+    {
       "id": "optuna",
       "name": "Optuna tuner",
       "kind": "tuner",
-      "version": "1.2.0",
+      "version": "1.3.1",
       "description": "Hyperparameter sweeps with Optuna: metric or objective-component studies, pruning, parallel and remote trials, and a study monitor.",
       "author": {
         "name": "Theta-IDE Team"
@@ -4951,8 +5106,8 @@
               "component"
             ],
             "pruning": true,
-            "pruning_objectives": false,
-            "pruning_repeated_runs": false
+            "pruning_objectives": true,
+            "pruning_repeated_runs": true
           }
         }
       ],
@@ -4980,6 +5135,13 @@
         "hydra_sweeper": "sweeper.py:ThetaOptunaSweeper"
       },
       "releases": {
+        "1.3.1": {
+          "tag": "v1.3.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/optuna-1.3.1.zip",
+          "sha256": "8239e14cecd149c1469bfd7cc8516cdf91d1ed1c1c7ab5a6575a2c0cb50bd4ef",
+          "published_at": "2026-11-30T15:17:40.357869+00:00",
+          "size_bytes": 25471
+        },
         "1.2.0": {
           "tag": "v1.2.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/optuna-1.2.0.zip",
@@ -4988,6 +5150,81 @@
           "size_bytes": 24579
         }
       }
+    },
+    {
+      "id": "pbt",
+      "name": "Population-Based Training",
+      "kind": "tuner",
+      "version": "0.1.0",
+      "description": "Local synchronous population-based training for compatible Theta runners.",
+      "storage_version": 3,
+      "api_version": 1,
+      "dependencies": {
+        "pip": [],
+        "components": []
+      },
+      "capabilities": [
+        {
+          "id": "pbt",
+          "kind": "tuner",
+          "entry_point": "component.py:Tuner",
+          "contribution_api": 1,
+          "contributions": [
+            {
+              "id": "configure",
+              "slot": "configuration.tuning",
+              "availability": "enabled",
+              "label": "Hyperparameter Sweep"
+            },
+            {
+              "id": "parameters",
+              "slot": "configuration.parameter_sweeps",
+              "availability": "ready",
+              "label": "Parameter search space"
+            },
+            {
+              "id": "study",
+              "slot": "monitor.tuning",
+              "availability": "ready",
+              "label": "Tuning study"
+            }
+          ],
+          "tuning_features": {
+            "objective_modes": [
+              "metric"
+            ],
+            "pruning": false
+          }
+        }
+      ],
+      "payload": {
+        "implementations": [
+          "component.py"
+        ],
+        "configs": {
+          "hydra/sweeper/pbt.yaml": "configs/hydra/sweeper/pbt.yaml"
+        },
+        "resources": []
+      },
+      "exports": {
+        "hydra_sweeper": "component.py:Sweeper"
+      },
+      "compatibility": {
+        "sdk": ">=3.5,<4"
+      },
+      "releases": {
+        "0.1.0": {
+          "tag": "v0.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/pbt-0.1.0.zip",
+          "sha256": "2b204c580571e18a0c7aacf695a5ea6308e6461f342be4c93d71b7f1755e09b7",
+          "published_at": "2026-11-30T15:17:40.357869+00:00",
+          "size_bytes": 3572
+        }
+      },
+      "author": {
+        "name": "Theta-IDE Team"
+      },
+      "repository": "https://github.com/ThetaIDE/theta-plugins"
     }
   ]
 }
