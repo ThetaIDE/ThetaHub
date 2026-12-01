@@ -1,7 +1,7 @@
 {
   "$schema": "https://hub.thetaide.org/schemas/component-v1.json",
   "version": "1.0",
-  "updated_at": "2026-11-30T15:17:56.224249+00:00",
+  "updated_at": "2026-12-01T04:13:49.205308+00:00",
   "count": 37,
   "components": [
     {
@@ -1624,7 +1624,7 @@
       "id": "d3rlpy-suite",
       "name": "d3rlpy Offline RL Suite",
       "kind": "method",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Standard offline reinforcement learning algorithms (CQL, IQL, TD3+BC, BC) powered by d3rlpy.",
       "author": "Takuma Seno & d3rlpy Contributors",
       "tags": [
@@ -1638,6 +1638,9 @@
       ],
       "storage_version": 3,
       "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.6,<4"
+      },
       "dependencies": {
         "pip": [
           "d3rlpy>=2.8,<3",
@@ -1660,6 +1663,11 @@
             "checkpoint_formats": [
               "d3rlpy.d3"
             ],
+            "accepts": {
+              "dataset_path": [
+                "theta.transitions/v1"
+              ]
+            },
             "tuning": false,
             "winner_promotion": false,
             "episode_outcomes": false
@@ -1697,6 +1705,11 @@
             "checkpoint_formats": [
               "d3rlpy.d3"
             ],
+            "accepts": {
+              "dataset_path": [
+                "theta.transitions/v1"
+              ]
+            },
             "tuning": false,
             "winner_promotion": false,
             "episode_outcomes": false
@@ -1734,6 +1747,11 @@
             "checkpoint_formats": [
               "d3rlpy.d3"
             ],
+            "accepts": {
+              "dataset_path": [
+                "theta.transitions/v1"
+              ]
+            },
             "tuning": false,
             "winner_promotion": false,
             "episode_outcomes": false
@@ -1771,6 +1789,11 @@
             "checkpoint_formats": [
               "d3rlpy.d3"
             ],
+            "accepts": {
+              "dataset_path": [
+                "theta.transitions/v1"
+              ]
+            },
             "tuning": false,
             "winner_promotion": false,
             "episode_outcomes": false
@@ -1998,6 +2021,13 @@
       "repository": "https://github.com/takuseno/d3rlpy",
       "license": "MIT",
       "releases": {
+        "2.2.0": {
+          "tag": "v2.2.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.2.0.zip",
+          "sha256": "00fb365711a1e9eaa50ba13389983310c2df99fb46c4d9266bb2581bf502d620",
+          "published_at": "2026-12-01T04:11:45.135690+00:00",
+          "size_bytes": 8111
+        },
         "2.1.0": {
           "tag": "v2.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.1.0.zip",
@@ -2011,7 +2041,7 @@
       "id": "sb3-suite",
       "name": "Stable-Baselines3 Suite",
       "kind": "method",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Standard reinforcement learning algorithms (PPO, DQN, A2C, SAC) powered by Stable-Baselines3.",
       "author": "DLR-RM & SB3 Contributors",
       "tags": [
@@ -2063,7 +2093,10 @@
             "tuning": true,
             "winner_promotion": true,
             "episode_outcomes": true,
-            "intermediate_values": true
+            "intermediate_values": true,
+            "dataset_formats": [
+              "theta.transitions/v1"
+            ]
           },
           "resource_hints": {
             "base_memory_gib": 0.55
@@ -2120,7 +2153,10 @@
             "tuning": true,
             "winner_promotion": true,
             "episode_outcomes": true,
-            "intermediate_values": true
+            "intermediate_values": true,
+            "dataset_formats": [
+              "theta.transitions/v1"
+            ]
           },
           "resource_hints": {
             "base_memory_gib": 0.55
@@ -2177,7 +2213,10 @@
             "tuning": true,
             "winner_promotion": true,
             "episode_outcomes": true,
-            "intermediate_values": true
+            "intermediate_values": true,
+            "dataset_formats": [
+              "theta.transitions/v1"
+            ]
           },
           "resource_hints": {
             "base_memory_gib": 0.55
@@ -2234,7 +2273,10 @@
             "tuning": true,
             "winner_promotion": true,
             "episode_outcomes": true,
-            "intermediate_values": true
+            "intermediate_values": true,
+            "dataset_formats": [
+              "theta.transitions/v1"
+            ]
           },
           "resource_hints": {
             "base_memory_gib": 0.55
@@ -2527,11 +2569,18 @@
         }
       },
       "compatibility": {
-        "sdk": ">=3.5,<4"
+        "sdk": ">=3.6,<4"
       },
       "repository": "https://github.com/DLR-RM/stable-baselines3",
       "license": "MIT",
       "releases": {
+        "2.4.0": {
+          "tag": "v2.4.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.4.0.zip",
+          "sha256": "b08ec7e8d511f2b5e73106303e2baab0ca48f531c4dcf9ae44dae0d571cf047b",
+          "published_at": "2026-12-01T04:11:45.135690+00:00",
+          "size_bytes": 28217
+        },
         "2.3.0": {
           "tag": "v2.3.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.3.0.zip",
