@@ -1,7 +1,7 @@
 {
   "$schema": "https://hub.thetaide.org/schemas/component-v1.json",
   "version": "1.0",
-  "updated_at": "2026-12-01T04:13:49.205308+00:00",
+  "updated_at": "2026-12-18T01:51:49.527822+00:00",
   "count": 37,
   "components": [
     {
@@ -1516,7 +1516,7 @@
       "name": "HPO Pendulum examples",
       "description": "DEHB fixed search, PPO schedule replay, and population-based training on Pendulum-v1.",
       "kind": "experiment",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
@@ -1526,7 +1526,7 @@
         "components": [
           {
             "id": "sb3-suite",
-            "version": ">=2.3,<3"
+            "version": ">=3,<4"
           },
           "dehb",
           "pbt",
@@ -1545,19 +1545,19 @@
           "experiment/HPO/ppo_replay_pendulum.yaml": "configs/experiment/HPO/ppo_replay_pendulum.yaml"
         }
       },
-      "releases": {
-        "0.1.0": {
-          "tag": "v0.1.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/hpo-0.1.0.zip",
-          "sha256": "e39b00afe8120283f3d2b93ccd66d85cf5cd6fd116d375c3e838f8b87fafc2f0",
-          "published_at": "2026-11-30T15:17:40.357869+00:00",
-          "size_bytes": 2305
-        }
-      },
       "author": {
         "name": "Theta-IDE Team"
       },
-      "repository": "https://github.com/ThetaIDE/theta-plugins"
+      "repository": "https://github.com/ThetaIDE/theta-plugins",
+      "releases": {
+        "0.1.1": {
+          "tag": "v0.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/hpo-0.1.1.zip",
+          "sha256": "a021bfac7972c583acf7324c2295943746a8cf874974f07495a34ad00f9db487",
+          "published_at": "2026-12-18T01:51:49Z",
+          "size_bytes": 2303
+        }
+      }
     },
     {
       "id": "robotics",
@@ -1624,8 +1624,8 @@
       "id": "d3rlpy-suite",
       "name": "d3rlpy Offline RL Suite",
       "kind": "method",
-      "version": "2.2.0",
-      "description": "Standard offline reinforcement learning algorithms (CQL, IQL, TD3+BC, BC) powered by d3rlpy.",
+      "version": "2.3.1",
+      "description": "Offline RL algorithms (CQL, IQL, TD3+BC, BC) powered by d3rlpy, with Theta models as CQL critics and as the policy of discrete CQL-SAC.",
       "author": "Takuma Seno & d3rlpy Contributors",
       "tags": [
         "offline-rl",
@@ -1639,7 +1639,7 @@
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
-        "sdk": ">=3.6,<4"
+        "sdk": ">=3.7,<4"
       },
       "dependencies": {
         "pip": [
@@ -1668,9 +1668,9 @@
                 "theta.transitions/v1"
               ]
             },
-            "tuning": false,
-            "winner_promotion": false,
-            "episode_outcomes": false
+            "tuning": true,
+            "winner_promotion": true,
+            "episode_outcomes": true
           },
           "resource_hints": {
             "accelerator": false
@@ -1689,7 +1689,20 @@
               "config": "data_module",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "dataset_sizes": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": "Nested training-set sizes in transitions, increasing; each size trains a fresh learner on whole episodes drawn from the dataset. Replaces eval_freq_steps."
+            }
+          }
         },
         {
           "id": "d3rlpy/cql",
@@ -1710,9 +1723,9 @@
                 "theta.transitions/v1"
               ]
             },
-            "tuning": false,
-            "winner_promotion": false,
-            "episode_outcomes": false
+            "tuning": true,
+            "winner_promotion": true,
+            "episode_outcomes": true
           },
           "resource_hints": {
             "accelerator": false
@@ -1731,7 +1744,75 @@
               "config": "data_module",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "dataset_sizes": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": "Nested training-set sizes in transitions, increasing; each size trains a fresh learner on whole episodes drawn from the dataset. Replaces eval_freq_steps."
+            }
+          }
+        },
+        {
+          "id": "d3rlpy/cql_sac",
+          "kind": "algorithm",
+          "entry_point": "d3rlpy_backend.py:execute",
+          "execution_contract": 1,
+          "backend": "d3rlpy",
+          "execution_features": {
+            "evaluation": "provider",
+            "resume_modes": [
+              "inference"
+            ],
+            "checkpoint_formats": [
+              "d3rlpy.d3"
+            ],
+            "accepts": {
+              "dataset_path": [
+                "theta.transitions/v1"
+              ]
+            },
+            "tuning": true,
+            "winner_promotion": true,
+            "episode_outcomes": true
+          },
+          "resource_hints": {
+            "accelerator": false
+          },
+          "aliases": [],
+          "requires": [
+            {
+              "level": "block",
+              "config": "paradigm",
+              "in": [
+                "offline_rl"
+              ]
+            },
+            {
+              "level": "block",
+              "config": "data_module",
+              "present": false
+            }
+          ],
+          "experiment_settings": {
+            "dataset_sizes": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": "Nested training-set sizes in transitions, increasing; each size trains a fresh learner on whole episodes drawn from the dataset. Replaces eval_freq_steps."
+            }
+          }
         },
         {
           "id": "d3rlpy/iql",
@@ -1752,9 +1833,9 @@
                 "theta.transitions/v1"
               ]
             },
-            "tuning": false,
-            "winner_promotion": false,
-            "episode_outcomes": false
+            "tuning": true,
+            "winner_promotion": true,
+            "episode_outcomes": true
           },
           "resource_hints": {
             "accelerator": false
@@ -1773,7 +1854,20 @@
               "config": "data_module",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "dataset_sizes": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": "Nested training-set sizes in transitions, increasing; each size trains a fresh learner on whole episodes drawn from the dataset. Replaces eval_freq_steps."
+            }
+          }
         },
         {
           "id": "d3rlpy/td3_bc",
@@ -1794,9 +1888,9 @@
                 "theta.transitions/v1"
               ]
             },
-            "tuning": false,
-            "winner_promotion": false,
-            "episode_outcomes": false
+            "tuning": true,
+            "winner_promotion": true,
+            "episode_outcomes": true
           },
           "resource_hints": {
             "accelerator": false
@@ -1815,7 +1909,20 @@
               "config": "data_module",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "dataset_sizes": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": "Nested training-set sizes in transitions, increasing; each size trains a fresh learner on whole episodes drawn from the dataset. Replaces eval_freq_steps."
+            }
+          }
         },
         {
           "id": "d3rlpy/vector",
@@ -1836,7 +1943,9 @@
       ],
       "payload": {
         "implementations": [
-          "d3rlpy_backend.py"
+          "d3rlpy_backend.py",
+          "theta_models.py",
+          "cql_sac.py"
         ],
         "resources": [
           "requirements.txt"
@@ -1846,12 +1955,14 @@
           "agent/d3rlpy/cql.yaml": "configs/agent/d3rlpy/cql.yaml",
           "agent/d3rlpy/iql.yaml": "configs/agent/d3rlpy/iql.yaml",
           "agent/d3rlpy/td3_bc.yaml": "configs/agent/d3rlpy/td3_bc.yaml",
-          "model/d3rlpy/vector.yaml": "configs/model/d3rlpy/vector.yaml"
+          "model/d3rlpy/vector.yaml": "configs/model/d3rlpy/vector.yaml",
+          "agent/d3rlpy/cql_sac.yaml": "configs/agent/d3rlpy/cql_sac.yaml"
         }
       },
       "config_paths": [
         "agent/d3rlpy/bc.yaml",
         "agent/d3rlpy/cql.yaml",
+        "agent/d3rlpy/cql_sac.yaml",
         "agent/d3rlpy/iql.yaml",
         "agent/d3rlpy/td3_bc.yaml",
         "model/d3rlpy/vector.yaml"
@@ -1884,6 +1995,11 @@
               "batch_size": {
                 "type": "integer",
                 "minimum": 1
+              },
+              "n_steps_per_epoch": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Updates between logged epochs; n_steps must be a multiple of it. Default: min(1000, n_steps)."
               }
             }
           },
@@ -1915,6 +2031,18 @@
                 "type": "number",
                 "exclusiveMinimum": 0,
                 "maximum": 1
+              },
+              "n_steps_per_epoch": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "alpha": {
+                "type": "number",
+                "minimum": 0
+              },
+              "target_update_interval": {
+                "type": "integer",
+                "minimum": 1
               }
             }
           },
@@ -1955,6 +2083,11 @@
                 "type": "number",
                 "exclusiveMinimum": 0,
                 "maximum": 1
+              },
+              "n_steps_per_epoch": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Updates between logged epochs; n_steps must be a multiple of it. Default: min(1000, n_steps)."
               }
             }
           },
@@ -1990,6 +2123,11 @@
                 "type": "number",
                 "exclusiveMinimum": 0,
                 "maximum": 1
+              },
+              "n_steps_per_epoch": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Updates between logged epochs; n_steps must be a multiple of it. Default: min(1000, n_steps)."
               }
             }
           },
@@ -2015,25 +2153,110 @@
                 ]
               }
             }
+          },
+          "agent/d3rlpy/cql_sac.yaml": {
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "type": "string"
+              },
+              "backend": {
+                "type": "string",
+                "enum": [
+                  "d3rlpy"
+                ]
+              },
+              "learning_rate": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "n_steps": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "batch_size": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "gamma": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "n_steps_per_epoch": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "alpha": {
+                "type": "number",
+                "minimum": 0
+              },
+              "target_update_interval": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "critic": {
+                "type": "object",
+                "properties": {
+                  "hidden_units": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "activation": {
+                    "type": "string",
+                    "enum": [
+                      "relu",
+                      "tanh",
+                      "elu"
+                    ]
+                  }
+                }
+              },
+              "actor_learning_rate": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "critic_learning_rate": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "n_critics": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "initial_temperature": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "temp_learning_rate": {
+                "type": "number",
+                "minimum": 0
+              },
+              "prior": {
+                "type": "boolean",
+                "description": "Regularize toward the policy model's get_prior_probs (BlendRL: the rules' advice, frozen at initialization) instead of toward maximum entropy; initial_temperature weighs the KL."
+              },
+              "actor_warmup_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Critic-only updates before the actor starts."
+              }
+            }
           }
         }
       },
       "repository": "https://github.com/takuseno/d3rlpy",
       "license": "MIT",
       "releases": {
-        "2.2.0": {
-          "tag": "v2.2.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.2.0.zip",
-          "sha256": "00fb365711a1e9eaa50ba13389983310c2df99fb46c4d9266bb2581bf502d620",
-          "published_at": "2026-12-01T04:11:45.135690+00:00",
-          "size_bytes": 8111
-        },
-        "2.1.0": {
-          "tag": "v2.1.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.1.0.zip",
-          "sha256": "932e4fae942009a2861624d009ce4c0f4c9c742d5655686579687fe3a5a4cedf",
-          "published_at": "2026-11-16T20:05:22Z",
-          "size_bytes": 6251
+        "2.3.1": {
+          "tag": "v2.3.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.3.1.zip",
+          "sha256": "5ad6009df7ab5df415ed4932c2400db78ed0d707379c823a46ff4ec20bd373b3",
+          "published_at": "2026-12-18T01:51:49Z",
+          "size_bytes": 18671
         }
       }
     },
@@ -2041,7 +2264,7 @@
       "id": "sb3-suite",
       "name": "Stable-Baselines3 Suite",
       "kind": "method",
-      "version": "2.4.0",
+      "version": "3.0.1",
       "description": "Standard reinforcement learning algorithms (PPO, DQN, A2C, SAC) powered by Stable-Baselines3.",
       "author": "DLR-RM & SB3 Contributors",
       "tags": [
@@ -2053,6 +2276,9 @@
       ],
       "storage_version": 3,
       "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.6,<4"
+      },
       "dependencies": {
         "pip": [
           "stable-baselines3>=2.9,<2.10",
@@ -2184,6 +2410,11 @@
         },
         {
           "id": "sb3/ppo",
+          "preflight": "execution_hooks.py:ppo_preflight",
+          "tuning_profile_hook": "execution_hooks.py:ppo_tuning_profile",
+          "provides": [
+            "dynamic_configuration.v1"
+          ],
           "kind": "algorithm",
           "entry_point": "sb3_runner.py:execute",
           "aliases": [],
@@ -2240,11 +2471,6 @@
               "config": "dataset_path",
               "present": false
             }
-          ],
-          "preflight": "execution_hooks.py:ppo_preflight",
-          "tuning_profile_hook": "execution_hooks.py:ppo_tuning_profile",
-          "provides": [
-            "dynamic_configuration.v1"
           ]
         },
         {
@@ -2309,8 +2535,8 @@
           "monitor_catalog.py",
           "sb3_monitoring.py",
           "sb3_runner.py",
-          "theta_sb3_policy.py",
-          "ppo_dynamic.py"
+          "ppo_dynamic.py",
+          "theta_sb3_policy.py"
         ],
         "resources": [
           "requirements.txt"
@@ -2348,7 +2574,12 @@
                 ]
               },
               "learning_rate": {
-                "type": "string"
+                "type": [
+                  "number",
+                  "object"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "A constant rate, or a mapping {type: linear, initial, final}."
               },
               "n_steps": {
                 "type": "integer"
@@ -2382,6 +2613,32 @@
                 "enum": [
                   "sb3"
                 ]
+              },
+              "observation_scaling": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "bounds"
+                ],
+                "default": "none",
+                "description": "Observation preprocessing for vector environments. bounds maps each observation dimension from its environment bounds onto [-1, 1] with a fixed affine map (symmetric ranges keep zero and sign); none passes raw observations. Training and evaluation environments use the same setting."
+              },
+              "lookahead": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null,
+                "description": "An environment package's one-step lookahead wrapper, export://<package>/<name>, applied to every vector environment for training and evaluation. It appends each action's simulated outcome to the observation, for models that read it (BlendRL Bets rule checks). Requires observation_scaling: none; not with save_dataset."
+              },
+              "max_grad_norm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Gradient norm clipping."
+              },
+              "normalize_advantage": {
+                "type": "boolean",
+                "description": "Normalize advantages."
               }
             }
           },
@@ -2400,7 +2657,12 @@
                 ]
               },
               "learning_rate": {
-                "type": "string"
+                "type": [
+                  "number",
+                  "object"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "A constant rate, or a mapping {type: linear, initial, final}."
               },
               "buffer_size": {
                 "type": "integer"
@@ -2443,6 +2705,48 @@
                 "enum": [
                   "sb3"
                 ]
+              },
+              "observation_scaling": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "bounds"
+                ],
+                "default": "none",
+                "description": "Observation preprocessing for vector environments. bounds maps each observation dimension from its environment bounds onto [-1, 1] with a fixed affine map (symmetric ranges keep zero and sign); none passes raw observations. Training and evaluation environments use the same setting."
+              },
+              "lookahead": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null,
+                "description": "An environment package's one-step lookahead wrapper, export://<package>/<name>, applied to every vector environment for training and evaluation. It appends each action's simulated outcome to the observation, for models that read it (BlendRL Bets rule checks). Requires observation_scaling: none; not with save_dataset."
+              },
+              "gradient_steps": {
+                "type": "integer",
+                "minimum": -1,
+                "description": "Gradient steps per rollout; -1 does as many as environment steps."
+              },
+              "exploration_initial_eps": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "exploration_final_eps": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "tau": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Soft target update coefficient; 1 copies the network."
+              },
+              "max_grad_norm": {
+                "type": "number",
+                "exclusiveMinimum": 0
               }
             }
           },
@@ -2461,7 +2765,16 @@
                 ]
               },
               "learning_rate": {
-                "type": "string"
+                "type": [
+                  "number",
+                  "object"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "A constant rate, or a mapping {type: linear, initial, final}."
+              },
+              "ent_coef": {
+                "type": "number",
+                "minimum": 0
               },
               "batch_size": {
                 "type": "integer"
@@ -2502,9 +2815,57 @@
                   "sb3"
                 ]
               },
-              "ent_coef": {
+              "observation_scaling": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "bounds"
+                ],
+                "default": "none",
+                "description": "Observation preprocessing for vector environments. bounds maps each observation dimension from its environment bounds onto [-1, 1] with a fixed affine map (symmetric ranges keep zero and sign); none passes raw observations. Training and evaluation environments use the same setting."
+              },
+              "lookahead": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null,
+                "description": "An environment package's one-step lookahead wrapper, export://<package>/<name>, applied to every vector environment for training and evaluation. It appends each action's simulated outcome to the observation, for models that read it (BlendRL Bets rule checks). Requires observation_scaling: none; not with save_dataset."
+              },
+              "vf_coef": {
                 "type": "number",
-                "minimum": 0
+                "minimum": 0,
+                "description": "Weight of the value loss."
+              },
+              "max_grad_norm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Gradient norm clipping."
+              },
+              "target_kl": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "Stop an update's epochs once the approximate KL exceeds 1.5 times this; null never stops early."
+              },
+              "normalize_advantage": {
+                "type": "boolean",
+                "description": "Normalize advantages within each minibatch."
+              },
+              "clip_range_vf": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "Value clipping range; null leaves values unclipped."
+              },
+              "profile_updates": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Profile PPO updates 2..N+1 with torch.profiler; 0 turns it off."
               }
             }
           },
@@ -2523,7 +2884,12 @@
                 ]
               },
               "learning_rate": {
-                "type": "string"
+                "type": [
+                  "number",
+                  "object"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "A constant rate, or a mapping {type: linear, initial, final}."
               },
               "buffer_size": {
                 "type": "integer"
@@ -2563,37 +2929,45 @@
                 "enum": [
                   "sb3"
                 ]
+              },
+              "observation_scaling": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "bounds"
+                ],
+                "default": "none",
+                "description": "Observation preprocessing for vector environments. bounds maps each observation dimension from its environment bounds onto [-1, 1] with a fixed affine map (symmetric ranges keep zero and sign); none passes raw observations. Training and evaluation environments use the same setting."
+              },
+              "lookahead": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null,
+                "description": "An environment package's one-step lookahead wrapper, export://<package>/<name>, applied to every vector environment for training and evaluation. It appends each action's simulated outcome to the observation, for models that read it (BlendRL Bets rule checks). Requires observation_scaling: none; not with save_dataset."
+              },
+              "gradient_steps": {
+                "type": "integer",
+                "minimum": -1
+              },
+              "train_freq": {
+                "type": "integer",
+                "minimum": 1
               }
             }
           }
         }
       },
-      "compatibility": {
-        "sdk": ">=3.6,<4"
-      },
       "repository": "https://github.com/DLR-RM/stable-baselines3",
       "license": "MIT",
       "releases": {
-        "2.4.0": {
-          "tag": "v2.4.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.4.0.zip",
-          "sha256": "b08ec7e8d511f2b5e73106303e2baab0ca48f531c4dcf9ae44dae0d571cf047b",
-          "published_at": "2026-12-01T04:11:45.135690+00:00",
-          "size_bytes": 28217
-        },
-        "2.3.0": {
-          "tag": "v2.3.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.3.0.zip",
-          "sha256": "0d20546738c381c81411400d81344c6ed03277095d342ee42c5925bdba797b9e",
-          "published_at": "2026-11-30T15:17:40.357869+00:00",
-          "size_bytes": 27203
-        },
-        "2.1.0": {
-          "tag": "v2.1.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-2.1.0.zip",
-          "sha256": "a2c0fb49b7586d3108f73eda81e60f998796c61653724463ad90086c2e2d96af",
-          "published_at": "2026-11-16T20:05:22Z",
-          "size_bytes": 19010
+        "3.0.1": {
+          "tag": "v3.0.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.0.1.zip",
+          "sha256": "3e382254cdb382aee9df7e6a71c2f50a4beced7413995e7a2d3a03d1355cdb98",
+          "published_at": "2026-12-18T01:51:49Z",
+          "size_bytes": 34353
         }
       }
     },

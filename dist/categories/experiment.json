@@ -1,6 +1,6 @@
 {
   "kind": "experiment",
-  "updated_at": "2026-12-01T04:13:49.205308+00:00",
+  "updated_at": "2026-12-18T01:51:49.527822+00:00",
   "count": 2,
   "components": [
     {
@@ -8,7 +8,7 @@
       "name": "HPO Pendulum examples",
       "description": "DEHB fixed search, PPO schedule replay, and population-based training on Pendulum-v1.",
       "kind": "experiment",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
@@ -18,7 +18,7 @@
         "components": [
           {
             "id": "sb3-suite",
-            "version": ">=2.3,<3"
+            "version": ">=3,<4"
           },
           "dehb",
           "pbt",
@@ -37,19 +37,19 @@
           "experiment/HPO/ppo_replay_pendulum.yaml": "configs/experiment/HPO/ppo_replay_pendulum.yaml"
         }
       },
-      "releases": {
-        "0.1.0": {
-          "tag": "v0.1.0",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/hpo-0.1.0.zip",
-          "sha256": "e39b00afe8120283f3d2b93ccd66d85cf5cd6fd116d375c3e838f8b87fafc2f0",
-          "published_at": "2026-11-30T15:17:40.357869+00:00",
-          "size_bytes": 2305
-        }
-      },
       "author": {
         "name": "Theta-IDE Team"
       },
-      "repository": "https://github.com/ThetaIDE/theta-plugins"
+      "repository": "https://github.com/ThetaIDE/theta-plugins",
+      "releases": {
+        "0.1.1": {
+          "tag": "v0.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/hpo-0.1.1.zip",
+          "sha256": "a021bfac7972c583acf7324c2295943746a8cf874974f07495a34ad00f9db487",
+          "published_at": "2026-12-18T01:51:49Z",
+          "size_bytes": 2303
+        }
+      }
     },
     {
       "id": "robotics",
