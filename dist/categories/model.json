@@ -1,6 +1,6 @@
 {
   "kind": "model",
-  "updated_at": "2026-12-18T01:51:49.527822+00:00",
+  "updated_at": "2026-12-18T03:50:11.627120+00:00",
   "count": 11,
   "components": [
     {
@@ -141,7 +141,7 @@
       "id": "blendrl",
       "name": "BlendRL Neural-Symbolic Policy",
       "kind": "model",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "description": "Modular actor-critic architecture combining neural networks and symbolic reasoners with adaptive blending.",
       "author": {
         "name": "NeSyRL Contributors",
@@ -531,12 +531,12 @@
         }
       },
       "releases": {
-        "1.4.1": {
-          "tag": "v1.4.1",
-          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/blendrl-1.4.1.zip",
-          "sha256": "dc74014de8beae739e55f78f824fcbad824ae21d4344fc304276591980bb2a20",
-          "published_at": "2026-11-18T05:44:58Z",
-          "size_bytes": 27256
+        "1.4.2": {
+          "tag": "v1.4.2",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/blendrl-1.4.2.zip",
+          "sha256": "934c61c250fc1436920a8844cbfba01b874379f1bb44dbd5986bd12ca24306d0",
+          "published_at": "2026-12-18T03:50:11Z",
+          "size_bytes": 27297
         }
       }
     },
