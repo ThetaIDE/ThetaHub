@@ -1,7 +1,7 @@
 {
   "$schema": "https://hub.thetaide.org/schemas/component-v1.json",
   "version": "1.0",
-  "updated_at": "2026-12-20T23:44:16.818128+00:00",
+  "updated_at": "2026-12-20T23:54:40.705610+00:00",
   "count": 38,
   "components": [
     {
@@ -4551,7 +4551,7 @@
       "id": "slurm",
       "name": "Slurm scheduler",
       "kind": "package",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "description": "Run experiments on Slurm clusters: site setup, job submission, resource headers and a scheduler monitor. Sites are authored in the workspace.",
       "author": {
         "name": "Theta-IDE Team"
@@ -4719,6 +4719,7 @@
       "payload": {
         "implementations": [
           "__init__.py",
+          "capacity.py",
           "commands.py",
           "execution.py",
           "headers.py",
@@ -4730,6 +4731,13 @@
         "configs": {}
       },
       "releases": {
+        "3.2.0": {
+          "tag": "v3.2.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/slurm-3.2.0.zip",
+          "sha256": "5ade2883c47b02d4e2cb2f41013d7904ded11a9b45ba13772ae5a8154321b438",
+          "published_at": "2026-12-20T23:54:39Z",
+          "size_bytes": 27128
+        },
         "3.1.0": {
           "tag": "v3.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/slurm-3.1.0.zip",
