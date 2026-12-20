@@ -1,6 +1,6 @@
 {
   "kind": "method",
-  "updated_at": "2026-12-20T16:48:45.549636+00:00",
+  "updated_at": "2026-12-20T23:44:16.818128+00:00",
   "count": 2,
   "components": [
     {
@@ -647,7 +647,7 @@
       "id": "sb3-suite",
       "name": "Stable-Baselines3 Suite",
       "kind": "method",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "description": "Standard reinforcement learning algorithms (PPO, DQN, A2C, SAC) powered by Stable-Baselines3.",
       "author": "DLR-RM & SB3 Contributors",
       "tags": [
@@ -660,7 +660,7 @@
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
-        "sdk": ">=3.6,<4"
+        "sdk": ">=3.7,<4"
       },
       "dependencies": {
         "pip": [
@@ -729,7 +729,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         },
         {
           "id": "sb3/dqn",
@@ -789,7 +798,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         },
         {
           "id": "sb3/ppo",
@@ -854,7 +872,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         },
         {
           "id": "sb3/sac",
@@ -909,7 +936,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         }
       ],
       "payload": {
@@ -1345,6 +1381,13 @@
       "repository": "https://github.com/DLR-RM/stable-baselines3",
       "license": "MIT",
       "releases": {
+        "3.1.0": {
+          "tag": "v3.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.1.0.zip",
+          "sha256": "18355b511023ec9a31d75c546f375b56797293f53a1511c3ad736ac0467fce09",
+          "published_at": "2026-12-20T23:44:09Z",
+          "size_bytes": 34519
+        },
         "3.0.1": {
           "tag": "v3.0.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.0.1.zip",

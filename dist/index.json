@@ -1,7 +1,7 @@
 {
   "$schema": "https://hub.thetaide.org/schemas/component-v1.json",
   "version": "1.0",
-  "updated_at": "2026-12-20T16:48:45.549636+00:00",
+  "updated_at": "2026-12-20T23:44:16.818128+00:00",
   "count": 38,
   "components": [
     {
@@ -2264,7 +2264,7 @@
       "id": "sb3-suite",
       "name": "Stable-Baselines3 Suite",
       "kind": "method",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "description": "Standard reinforcement learning algorithms (PPO, DQN, A2C, SAC) powered by Stable-Baselines3.",
       "author": "DLR-RM & SB3 Contributors",
       "tags": [
@@ -2277,7 +2277,7 @@
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
-        "sdk": ">=3.6,<4"
+        "sdk": ">=3.7,<4"
       },
       "dependencies": {
         "pip": [
@@ -2346,7 +2346,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         },
         {
           "id": "sb3/dqn",
@@ -2406,7 +2415,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         },
         {
           "id": "sb3/ppo",
@@ -2471,7 +2489,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         },
         {
           "id": "sb3/sac",
@@ -2526,7 +2553,16 @@
               "config": "dataset_path",
               "present": false
             }
-          ]
+          ],
+          "experiment_settings": {
+            "parallel_eval": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Run one evaluation environment per episode and batch policy inference across them."
+            }
+          }
         }
       ],
       "payload": {
@@ -2962,6 +2998,13 @@
       "repository": "https://github.com/DLR-RM/stable-baselines3",
       "license": "MIT",
       "releases": {
+        "3.1.0": {
+          "tag": "v3.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.1.0.zip",
+          "sha256": "18355b511023ec9a31d75c546f375b56797293f53a1511c3ad736ac0467fce09",
+          "published_at": "2026-12-20T23:44:09Z",
+          "size_bytes": 34519
+        },
         "3.0.1": {
           "tag": "v3.0.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.0.1.zip",
@@ -4508,7 +4551,7 @@
       "id": "slurm",
       "name": "Slurm scheduler",
       "kind": "package",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "description": "Run experiments on Slurm clusters: site setup, job submission, resource headers and a scheduler monitor. Sites are authored in the workspace.",
       "author": {
         "name": "Theta-IDE Team"
@@ -4517,6 +4560,9 @@
       "license": "MIT",
       "storage_version": 3,
       "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.9,<4"
+      },
       "dependencies": {
         "components": [],
         "pip": [
@@ -4553,7 +4599,121 @@
               "slot": "monitor.scheduler",
               "availability": "ready"
             }
-          ]
+          ],
+          "experiment_settings": {
+            "resources": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "Hardware this experiment asks Slurm for, over the site profile's own resources.",
+              "additionalProperties": false,
+              "properties": {
+                "partition": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The partition to submit to."
+                },
+                "account": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The account to charge."
+                },
+                "qos": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The quality of service."
+                },
+                "cores": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "description": "CPU cores per task.",
+                  "default": 4
+                },
+                "memory": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Memory, such as 8G.",
+                  "default": "8G"
+                },
+                "time": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Time limit, such as 01:00:00.",
+                  "default": "01:00:00"
+                },
+                "gpus": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "GPUs per allocation.",
+                  "default": 0
+                },
+                "nodes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "description": "Nodes per allocation.",
+                  "default": 1
+                },
+                "ntasks": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "description": "Tasks per allocation; Theta allocations take one."
+                },
+                "gpu_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The GPU type, used with the site's gres_format."
+                },
+                "gres": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A generic resource request that replaces the one built from gpus."
+                },
+                "no_gres": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Send no --gres flag."
+                }
+              }
+            },
+            "consolidate": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Put every method into one allocation instead of one per method."
+            }
+          }
         }
       ],
       "payload": {
@@ -4570,6 +4730,13 @@
         "configs": {}
       },
       "releases": {
+        "3.1.0": {
+          "tag": "v3.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/slurm-3.1.0.zip",
+          "sha256": "7746474e6d49352373bf12e8c4542999f5d512f6ef7fe4b16f3f2d798328eb32",
+          "published_at": "2026-12-20T23:44:09Z",
+          "size_bytes": 22673
+        },
         "3.0.1": {
           "tag": "v3.0.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/slurm-3.0.1.zip",
