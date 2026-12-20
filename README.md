@@ -7,7 +7,7 @@ Official community registry for [ThetaIDE](https://github.com/CameronEgb/Theta-I
 ## 🌟 How It Works
 
 1. **Decentralized & Free ($0.00)**: Package archives are hosted directly on the author's own GitHub Releases.
-2. **Automated CI Validation**: Pull requests are automatically verified by GitHub Actions against schema requirements and integrity hashes.
+2. **Automated CI Validation**: Pull requests are automatically verified by GitHub Actions against schema requirements, integrity hashes and Theta's installer checks, then reviewed by a maintainer.
 3. **Instant Global Distribution**: Manifests compile into a lightweight `index.json` published via GitHub Pages.
 
 ---
@@ -38,9 +38,13 @@ repeats these fields from the archive's `.theta_component.json`.
 ## 🚀 How to Submit a Component to the Hub
 
 ### Step 1: Package Your Release
-1. In your GitHub repository, create a release tag (e.g. `v1.0.0`).
-2. Attach a `.zip` archive containing your component source files as a Release Asset.
-3. Compute the SHA-256 hash of your archive:
+1. Build the archive with ThetaIDE: `theta component export <your-package-folder>`.
+2. Run the installer's checks on it, from a ThetaIDE checkout:
+   `python -m src.app.components check your-package.zip`. It reports manifest and payload problems,
+   imports from outside the SDK (`src.app.api`), and imports the package does not declare.
+3. In your GitHub repository, create a release tag (e.g. `v1.0.0`) and attach the archive as a
+   Release Asset. Any https host works; the hash below pins the exact file clients install.
+4. Compute the SHA-256 hash of your archive:
    ```bash
    # On macOS
    shasum -a 256 your-package.zip
@@ -83,19 +87,26 @@ In this repository, add a new JSON file under `registry/<category>/<your-compone
 
 ### Step 3: Test Locally
 ```bash
-# Validate your manifest
-python scripts/validate_manifest.py registry/plugins/my-awesome-tool.json
+# Validate your manifest and the archive it points to
+python scripts/validate_manifest.py --check-archives registry/plugins/my-awesome-tool.json
+
+# Run Theta's installer checks on that archive (needs pyyaml, packaging and jsonschema)
+python scripts/check_packages.py --ide path/to/ThetaIDE registry/plugins/my-awesome-tool.json
 
 # Test index compilation
 python scripts/build_index.py
 ```
 
 ### Step 4: Open a Pull Request
-Submit a PR to `main`. Once GitHub Actions passes and the PR is merged, your component will be immediately available to all ThetaIDE users worldwide in the Community Hub!
+Submit a PR to `main`. GitHub Actions validates the manifest, downloads the archive, verifies its hash
+and runs Theta's installer checks on it. A package is ordinary Python that runs with its users'
+permissions, so a maintainer also reads the code before merging; the checks cannot tell whether code
+is benign. Once merged, the component is available to every ThetaIDE user in the Community Hub.
 
 ---
 
 ## 🛠️ Repository Scripts
 
 - `python scripts/validate_manifest.py`: Checks all manifests for schema conformity, package format 3 and config selectors; `--check-archives` also verifies each current archive's hash and embedded manifest.
+- `python scripts/check_packages.py --ide THETA_IDE REGISTRY_JSON...`: Runs Theta's installer checks on each entry's current archive without installing it. Pull requests run it on every entry they change.
 - `python scripts/build_index.py`: Compiles manifests into `dist/index.json` and `dist/index.min.json`.

@@ -15,15 +15,34 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout Theta-IDE
+        uses: actions/checkout@v4
+        with:
+          repository: ThetaIDE/ThetaIDE
+          path: theta-ide
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      - name: Install checker dependencies
+        run: |
+          pip install pyyaml packaging "jsonschema[format]"
+
       - name: Validate Manifests
         run: |
           python scripts/validate_manifest.py --check-archives
+
+      - name: Check changed packages with Theta's installer checks
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- registry/)
+          if [ -n "$changed" ]; then
+            python scripts/check_packages.py --ide theta-ide $changed
+          fi
 
       - name: Test Index Compilation
         run: |

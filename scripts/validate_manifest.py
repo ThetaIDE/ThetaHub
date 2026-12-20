@@ -2,6 +2,7 @@
 """Validates individual component manifests for schema conformity and integrity."""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 from pathlib import PurePosixPath
@@ -11,6 +12,7 @@ import urllib.request
 from urllib.parse import urlparse
 from zipfile import ZipFile
 
+HUB_PACKAGES = "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/"
 VALID_KINDS = {"plugin", "method", "model", "env", "experiment", "suite", "package", "datamodule", "evaluator",
                "plotter", "tuner", "scheduler"}
 SEMVER_REGEX = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$")
@@ -33,6 +35,21 @@ def selector_errors(data: dict) -> list[str]:
                 or path.as_posix() != value):
             errors.append(f"Invalid config selector {value!r}: use <group>/<name>.yaml relative to the config root")
     return errors
+
+
+def release_archive(release: dict) -> bytes:
+    """A release's archive: from this checkout's packages/ when the Hub hosts it, otherwise downloaded."""
+    url = release.get("url", "")
+    name = Path(urlparse(url).path).name
+    if not name.endswith(".zip"):
+        raise ValueError("Release URL must identify a ZIP archive")
+    if url.startswith(HUB_PACKAGES):
+        return (Path(__file__).resolve().parent.parent / "packages" / name).read_bytes()
+    if urlparse(url).scheme != "https":
+        raise ValueError("An archive hosted outside the Hub must be served over https")
+    request = urllib.request.Request(url, headers={"User-Agent": "ThetaHub-Validator/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read()
 
 
 def validate_manifest(file_path: Path, check_urls: bool = False, check_archives: bool = False) -> list[str]:
@@ -104,9 +121,10 @@ def validate_manifest(file_path: Path, check_urls: bool = False, check_archives:
                 continue
             if "url" not in rdata or "tag" not in rdata:
                 errors.append(f"Release '{ver}' must contain 'url' and 'tag'")
+            # An archive may be hosted anywhere; its hash is what pins the content clients install.
             sha = rdata.get("sha256", "")
-            if sha and (len(sha) != 64 or not all(c in "0123456789abcdefABCDEF" for c in sha)):
-                errors.append(f"Release '{ver}' sha256 must be a 64-character hex string")
+            if len(sha) != 64 or not all(c in "0123456789abcdefABCDEF" for c in sha):
+                errors.append(f"Release '{ver}' needs its sha256, a 64-character hex string")
 
             if check_urls and "url" in rdata:
                 url = rdata["url"]
@@ -120,15 +138,12 @@ def validate_manifest(file_path: Path, check_urls: bool = False, check_archives:
 
         if check_archives and data["version"] in releases:
             release = releases[data["version"]]
-            archive_name = Path(urlparse(release.get("url", "")).path).name
-            archive = Path(__file__).resolve().parent.parent / "packages" / archive_name
             try:
-                if not archive_name or archive.suffix != ".zip":
-                    raise ValueError("Release URL must identify a ZIP archive")
-                digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+                content = release_archive(release)
+                digest = hashlib.sha256(content).hexdigest()
                 if digest != release.get("sha256"):
                     raise ValueError("Current archive SHA-256 does not match its release entry")
-                with ZipFile(archive) as package:
+                with ZipFile(io.BytesIO(content)) as package:
                     native = json.loads(package.read(".theta_component.json"))
                     for field in ("id", "kind", "version", "storage_version", "api_version", "capabilities", "payload",
                                   "dependencies", "exports"):
