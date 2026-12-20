@@ -2,7 +2,10 @@
   "id": "theta-validation-suite",
   "name": "Theta Validation Suite",
   "kind": "suite",
-  "version": "1.3.0",
+  "version": "1.4.0",
+  "compatibility": {
+    "sdk": ">=3.8,<4"
+  },
   "description": "Online-RL experiment and component conformance recipes for ThetaIDE Basics.",
   "author": {
     "name": "Theta-IDE Team"
@@ -233,6 +236,13 @@
   },
   "config_path": "experiment/theta_validation/_base.yaml",
   "releases": {
+    "1.4.0": {
+      "tag": "v1.4.0",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/theta-validation-suite-1.4.0.zip",
+      "sha256": "22baf3c03af1a0a8d54af2090624056e790bc78d7ac9fb52748a21b84e771258",
+      "published_at": "2026-12-20T15:49:24Z",
+      "size_bytes": 6482
+    },
     "1.3.0": {
       "tag": "v1.3.0",
       "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/theta-validation-suite-1.3.0.zip",
