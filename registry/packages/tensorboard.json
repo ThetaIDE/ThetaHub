@@ -1,0 +1,68 @@
+{
+  "id": "tensorboard",
+  "name": "TensorBoard",
+  "kind": "package",
+  "version": "2.1.0",
+  "description": "Write every run's metrics as TensorBoard event files, and inspect them, graphs and histograms in full fidelity.",
+  "author": "ThetaIDE Team",
+  "repository": "https://github.com/CameronEgb/theta-plugins",
+  "license": "MIT",
+  "tags": [
+    "telemetry",
+    "tensorboard",
+    "visualization",
+    "monitor"
+  ],
+  "storage_version": 3,
+  "api_version": 1,
+  "compatibility": {
+    "sdk": ">=3.8,<4"
+  },
+  "dependencies": {
+    "pip": [
+      "tensorboard>=2.12"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "tensorboard",
+      "kind": "plugin",
+      "entry_point": "plugin.py:TensorBoardPlugin"
+    },
+    {
+      "id": "tensorboard",
+      "kind": "telemetry_sink",
+      "entry_point": "sink.py:create_sink",
+      "label": "Log to TensorBoard",
+      "results": {
+        "category": "tensorboard",
+        "patterns": [
+          "events.out.tfevents*"
+        ]
+      }
+    }
+  ],
+  "payload": {
+    "implementations": [
+      "__init__.py",
+      "plugin.py",
+      "panel.py",
+      "server.py",
+      "sink.py"
+    ],
+    "resources": [
+      "tensorboard.svg"
+    ],
+    "configs": {}
+  },
+  "config_paths": [],
+  "releases": {
+    "2.1.0": {
+      "tag": "v2.1.0",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/tensorboard-2.1.0.zip",
+      "sha256": "1ca90705915354fadf696c25bee38a9b07f9972d3303d5bfdd117807e5e2cba8",
+      "published_at": "2026-12-21T03:02:03Z",
+      "size_bytes": 7140
+    }
+  }
+}

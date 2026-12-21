@@ -1,8 +1,8 @@
 {
   "$schema": "https://hub.thetaide.org/schemas/component-v1.json",
   "version": "1.0",
-  "updated_at": "2026-12-20T23:54:40.705610+00:00",
-  "count": 38,
+  "updated_at": "2026-12-21T03:02:11.488319+00:00",
+  "count": 41,
   "components": [
     {
       "id": "clinical-timeseries-data",
@@ -4548,6 +4548,62 @@
       }
     },
     {
+      "id": "arxiv_papers",
+      "name": "arXiv Papers",
+      "kind": "package",
+      "version": "1.1.0",
+      "description": "Search arXiv for the papers behind your methods, models and environments, by component tag. Read abstracts, open PDFs and copy BibTeX.",
+      "author": "ThetaIDE Team",
+      "repository": "https://github.com/CameronEgb/theta-plugins",
+      "license": "MIT",
+      "tags": [
+        "literature",
+        "arxiv",
+        "papers",
+        "citations"
+      ],
+      "storage_version": 3,
+      "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.10,<4"
+      },
+      "dependencies": {
+        "pip": [
+          "arxiv>=2.1",
+          "truststore>=0.9"
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "arxiv_papers",
+          "kind": "plugin",
+          "entry_point": "__init__.py:ArxivPapersPlugin"
+        }
+      ],
+      "payload": {
+        "implementations": [
+          "__init__.py",
+          "catalog.py",
+          "search.py",
+          "panel.py"
+        ],
+        "resources": [
+          "arxiv.svg"
+        ],
+        "configs": {}
+      },
+      "config_paths": [],
+      "releases": {
+        "1.1.0": {
+          "tag": "v1.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/arxiv_papers-1.1.0.zip",
+          "sha256": "cc669b0756b98a718ad34292b08dd918be8cc34ec6e8c1febcc22270eae60267",
+          "published_at": "2026-12-21T03:02:03Z",
+          "size_bytes": 15360
+        }
+      }
+    },
+    {
       "id": "slurm",
       "name": "Slurm scheduler",
       "kind": "package",
@@ -4762,6 +4818,74 @@
       }
     },
     {
+      "id": "tensorboard",
+      "name": "TensorBoard",
+      "kind": "package",
+      "version": "2.1.0",
+      "description": "Write every run's metrics as TensorBoard event files, and inspect them, graphs and histograms in full fidelity.",
+      "author": "ThetaIDE Team",
+      "repository": "https://github.com/CameronEgb/theta-plugins",
+      "license": "MIT",
+      "tags": [
+        "telemetry",
+        "tensorboard",
+        "visualization",
+        "monitor"
+      ],
+      "storage_version": 3,
+      "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.8,<4"
+      },
+      "dependencies": {
+        "pip": [
+          "tensorboard>=2.12"
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "tensorboard",
+          "kind": "plugin",
+          "entry_point": "plugin.py:TensorBoardPlugin"
+        },
+        {
+          "id": "tensorboard",
+          "kind": "telemetry_sink",
+          "entry_point": "sink.py:create_sink",
+          "label": "Log to TensorBoard",
+          "results": {
+            "category": "tensorboard",
+            "patterns": [
+              "events.out.tfevents*"
+            ]
+          }
+        }
+      ],
+      "payload": {
+        "implementations": [
+          "__init__.py",
+          "plugin.py",
+          "panel.py",
+          "server.py",
+          "sink.py"
+        ],
+        "resources": [
+          "tensorboard.svg"
+        ],
+        "configs": {}
+      },
+      "config_paths": [],
+      "releases": {
+        "2.1.0": {
+          "tag": "v2.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/tensorboard-2.1.0.zip",
+          "sha256": "1ca90705915354fadf696c25bee38a9b07f9972d3303d5bfdd117807e5e2cba8",
+          "published_at": "2026-12-21T03:02:03Z",
+          "size_bytes": 7140
+        }
+      }
+    },
+    {
       "id": "wandb",
       "name": "Weights & Biases",
       "kind": "package",
@@ -4870,6 +4994,62 @@
           "sha256": "e98a8ea97b89c33baaadc1215c04dd41e675c0350588f43dd9d6a7d3d834a1f2",
           "published_at": "2026-12-20T16:48:45Z",
           "size_bytes": 9480
+        }
+      }
+    },
+    {
+      "id": "zotero",
+      "name": "Zotero",
+      "kind": "package",
+      "version": "1.1.0",
+      "description": "Browse, search and cite papers from selected Zotero collections, and give agents the same collections over MCP.",
+      "author": "ThetaIDE Team",
+      "repository": "https://github.com/CameronEgb/theta-plugins",
+      "license": "MIT",
+      "tags": [
+        "literature",
+        "zotero",
+        "citations",
+        "mcp"
+      ],
+      "storage_version": 3,
+      "api_version": 1,
+      "compatibility": {
+        "sdk": ">=3.10,<4"
+      },
+      "dependencies": {
+        "pip": [
+          "mcp>=2.3",
+          "pydantic>=2,<3"
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "zotero",
+          "kind": "plugin",
+          "entry_point": "panel.py:ZoteroPlugin"
+        }
+      ],
+      "payload": {
+        "implementations": [
+          "__init__.py",
+          "library.py",
+          "panel.py",
+          "mcp_server.py"
+        ],
+        "resources": [
+          "zotero.svg"
+        ],
+        "configs": {}
+      },
+      "config_paths": [],
+      "releases": {
+        "1.1.0": {
+          "tag": "v1.1.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/zotero-1.1.0.zip",
+          "sha256": "d8b1a9879b53e30b47acb0855da3862b267f10ccd60a4c0e438d1081d8c9652d",
+          "published_at": "2026-12-21T03:02:03Z",
+          "size_bytes": 10049
         }
       }
     },

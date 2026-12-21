@@ -1,0 +1,56 @@
+{
+  "id": "arxiv_papers",
+  "name": "arXiv Papers",
+  "kind": "package",
+  "version": "1.1.0",
+  "description": "Search arXiv for the papers behind your methods, models and environments, by component tag. Read abstracts, open PDFs and copy BibTeX.",
+  "author": "ThetaIDE Team",
+  "repository": "https://github.com/CameronEgb/theta-plugins",
+  "license": "MIT",
+  "tags": [
+    "literature",
+    "arxiv",
+    "papers",
+    "citations"
+  ],
+  "storage_version": 3,
+  "api_version": 1,
+  "compatibility": {
+    "sdk": ">=3.10,<4"
+  },
+  "dependencies": {
+    "pip": [
+      "arxiv>=2.1",
+      "truststore>=0.9"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "arxiv_papers",
+      "kind": "plugin",
+      "entry_point": "__init__.py:ArxivPapersPlugin"
+    }
+  ],
+  "payload": {
+    "implementations": [
+      "__init__.py",
+      "catalog.py",
+      "search.py",
+      "panel.py"
+    ],
+    "resources": [
+      "arxiv.svg"
+    ],
+    "configs": {}
+  },
+  "config_paths": [],
+  "releases": {
+    "1.1.0": {
+      "tag": "v1.1.0",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/arxiv_papers-1.1.0.zip",
+      "sha256": "cc669b0756b98a718ad34292b08dd918be8cc34ec6e8c1febcc22270eae60267",
+      "published_at": "2026-12-21T03:02:03Z",
+      "size_bytes": 15360
+    }
+  }
+}

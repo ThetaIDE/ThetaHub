@@ -1,0 +1,56 @@
+{
+  "id": "zotero",
+  "name": "Zotero",
+  "kind": "package",
+  "version": "1.1.0",
+  "description": "Browse, search and cite papers from selected Zotero collections, and give agents the same collections over MCP.",
+  "author": "ThetaIDE Team",
+  "repository": "https://github.com/CameronEgb/theta-plugins",
+  "license": "MIT",
+  "tags": [
+    "literature",
+    "zotero",
+    "citations",
+    "mcp"
+  ],
+  "storage_version": 3,
+  "api_version": 1,
+  "compatibility": {
+    "sdk": ">=3.10,<4"
+  },
+  "dependencies": {
+    "pip": [
+      "mcp>=2.3",
+      "pydantic>=2,<3"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "zotero",
+      "kind": "plugin",
+      "entry_point": "panel.py:ZoteroPlugin"
+    }
+  ],
+  "payload": {
+    "implementations": [
+      "__init__.py",
+      "library.py",
+      "panel.py",
+      "mcp_server.py"
+    ],
+    "resources": [
+      "zotero.svg"
+    ],
+    "configs": {}
+  },
+  "config_paths": [],
+  "releases": {
+    "1.1.0": {
+      "tag": "v1.1.0",
+      "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/zotero-1.1.0.zip",
+      "sha256": "d8b1a9879b53e30b47acb0855da3862b267f10ccd60a4c0e438d1081d8c9652d",
+      "published_at": "2026-12-21T03:02:03Z",
+      "size_bytes": 10049
+    }
+  }
+}
