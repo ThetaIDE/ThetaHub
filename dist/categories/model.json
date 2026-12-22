@@ -1,6 +1,6 @@
 {
   "kind": "model",
-  "updated_at": "2026-12-20T23:54:40.705610+00:00",
+  "updated_at": "2026-12-22T18:58:57.499848+00:00",
   "count": 11,
   "components": [
     {
@@ -141,7 +141,7 @@
       "id": "blendrl",
       "name": "BlendRL Neural-Symbolic Policy",
       "kind": "model",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "description": "Modular actor-critic architecture combining neural networks and symbolic reasoners with adaptive blending.",
       "author": {
         "name": "NeSyRL Contributors",
@@ -176,6 +176,7 @@
         "data/blendrl/cartpole_state.yaml"
       ],
       "compatibility": {
+        "sdk": ">=3.11,<4",
         "theta": ">=2.0.0"
       },
       "parameter_schema": {
@@ -531,6 +532,13 @@
         }
       },
       "releases": {
+        "1.4.3": {
+          "tag": "v1.4.3",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/blendrl-1.4.3.zip",
+          "sha256": "671da783b4e2557d0c9aaf8e44b6b6fcbff5cfa2dc3826955f83a97d86ef84a1",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 28021
+        },
         "1.4.2": {
           "tag": "v1.4.2",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/blendrl-1.4.2.zip",
@@ -538,13 +546,30 @@
           "published_at": "2026-12-18T03:50:11Z",
           "size_bytes": 27297
         }
-      }
+      },
+      "references": [
+        {
+          "title": "BlendRL: A Framework for Merging Symbolic and Neural Policy Learning",
+          "authors": [
+            "Hikaru Shindo",
+            "Quentin Delfosse",
+            "Devendra Singh Dhami",
+            "Kristian Kersting"
+          ],
+          "venue": "International Conference on Learning Representations (ICLR)",
+          "year": 2025,
+          "doi": "10.48550/arXiv.2410.11689",
+          "url": "https://arxiv.org/abs/2410.11689",
+          "pdf": "https://arxiv.org/pdf/2410.11689",
+          "abstract": "Humans can leverage both symbolic reasoning and intuitive reactions. In contrast, reinforcement learning policies are typically encoded in either opaque systems like neural networks or symbolic systems that rely on predefined symbols and rules. This disjointed approach severely limits the agents' capabilities, as they often lack either the flexible low-level reaction characteristic of neural agents or the interpretable reasoning of symbolic agents. To overcome this challenge, we introduce BlendRL, a neuro-symbolic RL framework that harmoniously integrates both paradigms within RL agents that use mixtures of both logic and neural policies. We empirically demonstrate that BlendRL agents outperform both neural and symbolic baselines in standard Atari environments, and showcase their robustness to environmental changes. Additionally, we analyze the interaction between neural and symbolic policies, illustrating how their hybrid use helps agents overcome each other's limitations."
+        }
+      ]
     },
     {
       "id": "cew",
       "name": "Clinical Expert Weighting (CEW)",
       "kind": "model",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "installed_from": "https://raw.githubusercontent.com/CameronEgb/theta-hub/main/packages/cew-1.0.0.zip",
       "sha256": "3db5d37219a88e614ff52a8a6cbd5bcee4fa956462311f5325ca6d4e43397043",
       "config_path": "model/cew.yaml",
@@ -608,6 +633,13 @@
         "cew"
       ],
       "releases": {
+        "1.1.2": {
+          "tag": "v1.1.2",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/cew-1.1.2.zip",
+          "sha256": "5a3e8289debc39c4eea4fbcedba3d86637ae10d627f2e36af27928c616836847",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 11271
+        },
         "1.1.1": {
           "tag": "v1.1.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/cew-1.1.1.zip",
@@ -615,7 +647,26 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 10598
         }
-      }
+      },
+      "compatibility": {
+        "sdk": ">=3.11,<4"
+      },
+      "references": [
+        {
+          "title": "A Self-Organizing Neuro-Fuzzy Q-Network: Systematic Design with Offline Hybrid Learning",
+          "authors": [
+            "John Wesley Hostetter",
+            "Mark Abdelshiheed",
+            "Tiffany Barnes",
+            "Min Chi"
+          ],
+          "venue": "International Conference on Autonomous Agents and Multiagent Systems (AAMAS)",
+          "year": 2023,
+          "doi": "10.65109/kgvp4958",
+          "pdf": "https://www.southampton.ac.uk/~eg/AAMAS2023/pdfs/p1248.pdf",
+          "abstract": "In this paper, we propose a systematic design process for automatically generating self-organizing neuro-fuzzy Q-networks by leveraging unsupervised learning and an offline, model-free fuzzy reinforcement learning algorithm called Fuzzy Conservative Q-learning (FCQL). Our FCQL offers more effective and interpretable policies than deep neural networks, facilitating human-in-the-loop design and explainability. The effectiveness of FCQL is empirically demonstrated in Cart Pole and in an Intelligent Tutoring System that teaches probability principles to real humans."
+        }
+      ]
     },
     {
       "id": "dnn",
@@ -714,7 +765,7 @@
       "id": "dueling_resnet",
       "name": "Dueling ResNet",
       "kind": "model",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Scaled residual policy and Q-network architecture with LayerNorm, GELU, and Dueling decomposition.",
       "author": {
         "name": "Theta-IDE Team"
@@ -724,6 +775,7 @@
         "model/basics/dueling_resnet.yaml"
       ],
       "compatibility": {
+        "sdk": ">=3.11,<4",
         "theta": ">=2.0.0"
       },
       "suite": "thetalib",
@@ -773,6 +825,13 @@
         "dueling_resnet"
       ],
       "releases": {
+        "1.1.1": {
+          "tag": "v1.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/dueling_resnet-1.1.1.zip",
+          "sha256": "0ebc1cb35de5ad9addbe12a89c9bc25efcf6c596eec1be14f92a65a0a74c928c",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 4968
+        },
         "1.1.0": {
           "tag": "v1.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/dueling_resnet-1.1.0.zip",
@@ -780,13 +839,46 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 3598
         }
-      }
+      },
+      "references": [
+        {
+          "title": "Dueling Network Architectures for Deep Reinforcement Learning",
+          "authors": [
+            "Ziyu Wang",
+            "Tom Schaul",
+            "Matteo Hessel",
+            "Hado van Hasselt",
+            "Marc Lanctot",
+            "Nando de Freitas"
+          ],
+          "venue": "International Conference on Machine Learning (ICML)",
+          "year": 2016,
+          "doi": "10.48550/arXiv.1511.06581",
+          "url": "https://proceedings.mlr.press/v48/wangf16.html",
+          "pdf": "https://proceedings.mlr.press/v48/wangf16.pdf",
+          "abstract": "In recent years there have been many successes of using deep representations in reinforcement learning. Still, many of these applications use conventional architectures, such as convolutional networks, LSTMs, or auto-encoders. In this paper, we present a new neural network architecture for model-free reinforcement learning. Our dueling network represents two separate estimators: one for the state value function and one for the state-dependent action advantage function. The main benefit of this factoring is to generalize learning across actions without imposing any change to the underlying reinforcement learning algorithm. Our results show that this architecture leads to better policy evaluation in the presence of many similar-valued actions. Moreover, the dueling architecture enables our RL agent to outperform the state-of-the-art on the Atari 2600 domain."
+        },
+        {
+          "title": "Deep Residual Learning for Image Recognition",
+          "authors": [
+            "Kaiming He",
+            "Xiangyu Zhang",
+            "Shaoqing Ren",
+            "Jian Sun"
+          ],
+          "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "year": 2016,
+          "doi": "10.1109/cvpr.2016.90",
+          "pdf": "https://arxiv.org/pdf/1512.03385",
+          "abstract": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers---8x deeper than VGG nets but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC & COCO 2015 competitions, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation."
+        }
+      ]
     },
     {
       "id": "lstm",
       "name": "LSTM Recurrent Neural Network",
       "kind": "model",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Long Short-Term Memory (LSTM) recurrent network architecture with temporal attention pooling.",
       "author": {
         "name": "Theta-IDE Team"
@@ -866,6 +958,13 @@
         "sequential"
       ],
       "releases": {
+        "1.2.1": {
+          "tag": "v1.2.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/lstm-1.2.1.zip",
+          "sha256": "95d58f0a3bde12414daf3f2907b60b5caf3432a1d6a5e53c9315e4dff174ad03",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 3370
+        },
         "1.2.0": {
           "tag": "v1.2.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/lstm-1.2.0.zip",
@@ -873,7 +972,23 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 2567
         }
-      }
+      },
+      "compatibility": {
+        "sdk": ">=3.11,<4"
+      },
+      "references": [
+        {
+          "title": "Long Short-Term Memory",
+          "authors": [
+            "Sepp Hochreiter",
+            "J\u00fcrgen Schmidhuber"
+          ],
+          "venue": "Neural Computation",
+          "year": 1997,
+          "doi": "10.1162/neco.1997.9.8.1735",
+          "abstract": "Learning to store information over extended time intervals by recurrent backpropagation takes a very long time, mostly because of insufficient, decaying error backflow. We briefly review Hochreiter's (1991) analysis of this problem, then address it by introducing a novel, efficient, gradient based method called long short-term memory (LSTM). Truncating the gradient where this does not do harm, LSTM can learn to bridge minimal time lags in excess of 1000 discrete-time steps by enforcing constant error flow through constant error carousels within special units. Multiplicative gate units learn to open and close access to the constant error flow. LSTM is local in space and time; its computational complexity per time step and weight is O. 1. Our experiments with artificial data involve local, distributed, real-valued, and noisy pattern representations. In comparisons with real-time recurrent learning, back propagation through time, recurrent cascade correlation, Elman nets, and neural sequence chunking, LSTM leads to many more successful runs, and learns much faster. LSTM also solves complex, artificial long-time-lag tasks that have never been solved by previous recurrent network algorithms."
+        }
+      ]
     },
     {
       "id": "mlp",
@@ -1114,7 +1229,7 @@
       "id": "nature_cnn",
       "name": "Nature CNN",
       "kind": "model",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Canonical 3-stage convolutional neural network architecture (Mnih et al., 2015) for visual reinforcement learning.",
       "author": {
         "name": "Theta-IDE Team"
@@ -1124,6 +1239,7 @@
         "model/basics/nature_cnn.yaml"
       ],
       "compatibility": {
+        "sdk": ">=3.11,<4",
         "theta": ">=2.0.0"
       },
       "suite": "thetalib",
@@ -1178,6 +1294,13 @@
         "nature_cnn"
       ],
       "releases": {
+        "1.1.1": {
+          "tag": "v1.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/nature_cnn-1.1.1.zip",
+          "sha256": "cf8eaee1e09d2bed1f8c725407828aafa9970550cc9630a7a3b0ccae31300269",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 4195
+        },
         "1.1.0": {
           "tag": "v1.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/nature_cnn-1.1.0.zip",
@@ -1185,13 +1308,43 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 2968
         }
-      }
+      },
+      "references": [
+        {
+          "title": "Human-level control through deep reinforcement learning",
+          "authors": [
+            "Volodymyr Mnih",
+            "Koray Kavukcuoglu",
+            "David Silver",
+            "Andrei A. Rusu",
+            "Joel Veness",
+            "Marc G. Bellemare",
+            "Alex Graves",
+            "Martin Riedmiller",
+            "Andreas K. Fidjeland",
+            "Georg Ostrovski",
+            "Stig Petersen",
+            "Charles Beattie",
+            "Amir Sadik",
+            "Ioannis Antonoglou",
+            "Helen King",
+            "Dharshan Kumaran",
+            "Daan Wierstra",
+            "Shane Legg",
+            "Demis Hassabis"
+          ],
+          "venue": "Nature",
+          "year": 2015,
+          "doi": "10.1038/nature14236",
+          "abstract": "The theory of reinforcement learning provides a normative account, deeply rooted in psychological and neuroscientific perspectives on animal behaviour, of how agents may optimize their control of an environment. To use reinforcement learning successfully in situations approaching real-world complexity, however, agents are confronted with a difficult task: they must derive efficient representations of the environment from high-dimensional sensory inputs, and use these to generalize past experience to new situations. Remarkably, humans and other animals seem to solve this problem through a harmonious combination of reinforcement learning and hierarchical sensory processing systems, the former evidenced by a wealth of neural data revealing notable parallels between the phasic signals emitted by dopaminergic neurons and temporal difference reinforcement learning algorithms. While reinforcement learning agents have achieved some successes in a variety of domains, their applicability has previously been limited to domains in which useful features can be handcrafted, or to domains with fully observed, low-dimensional state spaces. Here we use recent advances in training deep neural networks to develop a novel artificial agent, termed a deep Q-network, that can learn successful policies directly from high-dimensional sensory inputs using end-to-end reinforcement learning. We tested this agent on the challenging domain of classic Atari 2600 games. We demonstrate that the deep Q-network agent, receiving only the pixels and the game score as inputs, was able to surpass the performance of all previous algorithms and achieve a level comparable to that of a professional human games tester across a set of 49 games, using the same algorithm, network architecture and hyperparameters. This work bridges the divide between high-dimensional sensory inputs and actions, resulting in the first artificial agent that is capable of learning to excel at a diverse array of challenging tasks."
+        }
+      ]
     },
     {
       "id": "neumann",
       "name": "NEUMANN Neural Symbolic Reasoner",
       "kind": "model",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Neuro-symbolic message passing reasoner over logic graphs.",
       "author": {
         "name": "Hikaru Shindo"
@@ -1201,6 +1354,7 @@
         "model/neumann.yaml"
       ],
       "compatibility": {
+        "sdk": ">=3.11,<4",
         "theta": ">=2.0.0"
       },
       "parameter_schema": {
@@ -1285,6 +1439,13 @@
         "message-passing"
       ],
       "releases": {
+        "1.1.2": {
+          "tag": "v1.1.2",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/neumann-1.1.2.zip",
+          "sha256": "5c62e783af8897e4617e01272cf76eeb53a79a491a197635c3205c238bee21cc",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 33540
+        },
         "1.1.1": {
           "tag": "v1.1.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/neumann-1.1.1.zip",
@@ -1292,13 +1453,42 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 32083
         }
-      }
+      },
+      "references": [
+        {
+          "title": "Learning Differentiable Logic Programs for Abstract Visual Reasoning",
+          "authors": [
+            "Hikaru Shindo",
+            "Viktor Pfanschilling",
+            "Devendra Singh Dhami",
+            "Kristian Kersting"
+          ],
+          "venue": "Machine Learning",
+          "year": 2024,
+          "doi": "10.1007/s10994-024-06610-2",
+          "pdf": "https://arxiv.org/pdf/2307.00928",
+          "abstract": "Visual reasoning is essential for building intelligent agents that understand the world and perform problem-solving beyond perception. Differentiable forward reasoning has been developed to integrate reasoning with gradient-based machine learning paradigms. However, due to the memory intensity, most existing approaches do not bring the best of the expressivity of first-order logic, excluding a crucial ability to solve abstract visual reasoning , where agents need to perform reasoning by using analogies on abstract concepts in different scenarios. To overcome this problem, we propose NEUro-symbolic Message-pAssiNg reasoNer (NEUMANN) , which is a graph-based differentiable forward reasoner, passing messages in a memory-efficient manner and handling structured programs with functors. Moreover, we propose a computationally-efficient structure learning algorithm to perform explanatory program induction on complex visual scenes. To evaluate, in addition to conventional visual reasoning tasks, we propose a new task, visual reasoning behind-the-scenes , where agents need to learn abstract programs and then answer queries by imagining scenes that are not observed. We empirically demonstrate that NEUMANN solves visual reasoning tasks efficiently, outperforming neural, symbolic, and neuro-symbolic baselines."
+        },
+        {
+          "title": "Differentiable Inductive Logic Programming for Structured Examples",
+          "authors": [
+            "Hikaru Shindo",
+            "Masaaki Nishino",
+            "Akihiro Yamamoto"
+          ],
+          "venue": "AAAI Conference on Artificial Intelligence",
+          "year": 2021,
+          "doi": "10.1609/aaai.v35i6.16637",
+          "pdf": "https://arxiv.org/pdf/2103.01719",
+          "abstract": "The differentiable implementation of logic yields a seamless combination of symbolic reasoning and deep neural networks. Recent research, which has developed a differentiable framework to learn logic programs from examples, can even acquire reasonable solutions from noisy datasets. However, this framework severely limits expressions for solutions, e.g., no function symbols are allowed, and the shapes of clauses are fixed. As a result, the framework cannot deal with structured examples. Therefore we propose a new framework to learn logic programs from noisy and structured examples, including the following contributions. First, we propose an adaptive clause search method by looking through structured space, which is defined by the generality of the clauses, to yield an efficient search space for differentiable solvers. Second, we propose for ground atoms an enumeration algorithm, which determines a necessary and sufficient set of ground atoms to perform differentiable inference functions. Finally, we propose a new method to compose logic programs softly, enabling the system to deal with complex programs consisting of several clauses. Our experiments show that our new framework can learn logic programs from noisy and structured examples, such as sequences or trees. Our framework can be scaled to deal with complex programs that consist of several clauses with function symbols."
+        }
+      ]
     },
     {
       "id": "nsfr",
       "name": "Neural Symbolic Forward Reasoner (NSFR)",
       "kind": "model",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Differentiable forward reasoning engine computing soft valuations over first-order logic clauses.",
       "author": {
         "name": "Hikaru Shindo"
@@ -1308,6 +1498,7 @@
         "model/nsfr.yaml"
       ],
       "compatibility": {
+        "sdk": ">=3.11,<4",
         "theta": ">=2.0.0"
       },
       "parameter_schema": {
@@ -1414,6 +1605,13 @@
         "differentiable-reasoning"
       ],
       "releases": {
+        "1.2.1": {
+          "tag": "v1.2.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/nsfr-1.2.1.zip",
+          "sha256": "5b4f90d2df7d22b8e0e379a63c9c26e2ef4d80e935324c69876fc4d90a2c1c33",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 89263
+        },
         "1.2.0": {
           "tag": "v1.2.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/nsfr-1.2.0.zip",
@@ -1421,13 +1619,42 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 87890
         }
-      }
+      },
+      "references": [
+        {
+          "title": "Neuro-Symbolic Forward Reasoning",
+          "authors": [
+            "Hikaru Shindo",
+            "Devendra Singh Dhami",
+            "Kristian Kersting"
+          ],
+          "venue": "arXiv",
+          "year": 2021,
+          "doi": "10.48550/arXiv.2110.09383",
+          "url": "https://arxiv.org/abs/2110.09383",
+          "pdf": "https://arxiv.org/pdf/2110.09383",
+          "abstract": "Reasoning is an essential part of human intelligence and thus has been a long-standing goal in artificial intelligence research. With the recent success of deep learning, incorporating reasoning with deep learning systems, i.e., neuro-symbolic AI has become a major field of interest. We propose the Neuro-Symbolic Forward Reasoner (NSFR), a new approach for reasoning tasks taking advantage of differentiable forward-chaining using first-order logic. The key idea is to combine differentiable forward-chaining reasoning with object-centric (deep) learning. Differentiable forward-chaining reasoning computes logical entailments smoothly, i.e., it deduces new facts from given facts and rules in a differentiable manner. The object-centric learning approach factorizes raw inputs into representations in terms of objects. Thus, it allows us to provide a consistent framework to perform the forward-chaining inference from raw inputs. NSFR factorizes the raw inputs into the object-centric representations, converts them into probabilistic ground atoms, and finally performs differentiable forward-chaining inference using weighted rules for inference. Our comprehensive experimental evaluations on object-centric reasoning data sets, 2D Kandinsky patterns and 3D CLEVR-Hans, and a variety of tasks show the effectiveness and advantage of our approach."
+        },
+        {
+          "title": "Differentiable Inductive Logic Programming for Structured Examples",
+          "authors": [
+            "Hikaru Shindo",
+            "Masaaki Nishino",
+            "Akihiro Yamamoto"
+          ],
+          "venue": "AAAI Conference on Artificial Intelligence",
+          "year": 2021,
+          "doi": "10.1609/aaai.v35i6.16637",
+          "pdf": "https://arxiv.org/pdf/2103.01719",
+          "abstract": "The differentiable implementation of logic yields a seamless combination of symbolic reasoning and deep neural networks. Recent research, which has developed a differentiable framework to learn logic programs from examples, can even acquire reasonable solutions from noisy datasets. However, this framework severely limits expressions for solutions, e.g., no function symbols are allowed, and the shapes of clauses are fixed. As a result, the framework cannot deal with structured examples. Therefore we propose a new framework to learn logic programs from noisy and structured examples, including the following contributions. First, we propose an adaptive clause search method by looking through structured space, which is defined by the generality of the clauses, to yield an efficient search space for differentiable solvers. Second, we propose for ground atoms an enumeration algorithm, which determines a necessary and sufficient set of ground atoms to perform differentiable inference functions. Finally, we propose a new method to compose logic programs softly, enabling the system to deal with complex programs consisting of several clauses. Our experiments show that our new framework can learn logic programs from noisy and structured examples, such as sequences or trees. Our framework can be scaled to deal with complex programs that consist of several clauses with function symbols."
+        }
+      ]
     },
     {
       "id": "transformer",
       "name": "Transformer Policy & Attention Networks",
       "kind": "model",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Multi-head self-attention and cross-attention transformer policy architectures with temporal attention pooling.",
       "author": {
         "name": "Theta-IDE Team"
@@ -1527,6 +1754,13 @@
         "sequential"
       ],
       "releases": {
+        "1.2.1": {
+          "tag": "v1.2.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/transformer-1.2.1.zip",
+          "sha256": "237e869a16bb9e9b0c17ada66425fbf99bc85b23753b1519a25af99184cc35f5",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 5323
+        },
         "1.2.0": {
           "tag": "v1.2.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/transformer-1.2.0.zip",
@@ -1534,7 +1768,31 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 4438
         }
-      }
+      },
+      "compatibility": {
+        "sdk": ">=3.11,<4"
+      },
+      "references": [
+        {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+          "year": 2017,
+          "doi": "10.48550/arXiv.1706.03762",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "pdf": "https://arxiv.org/pdf/1706.03762",
+          "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data."
+        }
+      ]
     }
   ]
 }

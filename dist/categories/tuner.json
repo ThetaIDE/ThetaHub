@@ -1,13 +1,13 @@
 {
   "kind": "tuner",
-  "updated_at": "2026-12-20T23:54:40.705610+00:00",
+  "updated_at": "2026-12-22T18:58:57.499848+00:00",
   "count": 3,
   "components": [
     {
       "id": "dehb",
       "name": "DEHB",
       "kind": "tuner",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Local differential evolution Hyperband for Theta transition-budget runners.",
       "storage_version": 3,
       "api_version": 1,
@@ -74,9 +74,16 @@
         "hydra_sweeper": "component.py:Sweeper"
       },
       "compatibility": {
-        "sdk": ">=3.5,<4"
+        "sdk": ">=3.11,<4"
       },
       "releases": {
+        "0.1.1": {
+          "tag": "v0.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/dehb-0.1.1.zip",
+          "sha256": "9496420ce40f5a9fe2d75f0d98e44844b551aec34dd86d0f75694a552001bd6a",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 4691
+        },
         "0.1.0": {
           "tag": "v0.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/dehb-0.1.0.zip",
@@ -88,13 +95,28 @@
       "author": {
         "name": "Theta-IDE Team"
       },
-      "repository": "https://github.com/ThetaIDE/theta-plugins"
+      "repository": "https://github.com/ThetaIDE/theta-plugins",
+      "references": [
+        {
+          "title": "DEHB: Evolutionary Hyperband for Scalable, Robust and Efficient Hyperparameter Optimization",
+          "authors": [
+            "Noor Awad",
+            "Neeratyoy Mallik",
+            "Frank Hutter"
+          ],
+          "venue": "International Joint Conference on Artificial Intelligence (IJCAI)",
+          "year": 2021,
+          "doi": "10.24963/ijcai.2021/296",
+          "pdf": "https://www.ijcai.org/proceedings/2021/0296.pdf",
+          "abstract": "Modern machine learning algorithms crucially rely on several design decisions to achieve strong performance, making the problem of Hyperparameter Optimization (HPO) more important than ever. Here, we combine the advantages of the popular bandit-based HPO method Hyperband (HB) and the evolutionary search approach of Differential Evolution (DE) to yield a new HPO method which we call DEHB. Comprehensive results on a very broad range of HPO problems, as well as a wide range of tabular benchmarks from neural architecture search, demonstrate that DEHB achieves strong performance far more robustly than all previous HPO methods we are aware of, especially for high-dimensional problems with discrete input dimensions. For example, DEHB is up to 1000x faster than random search. It is also efficient in computational time, conceptually simple and easy to implement, positioning it well to become a new default HPO method."
+        }
+      ]
     },
     {
       "id": "optuna",
       "name": "Optuna tuner",
       "kind": "tuner",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "description": "Hyperparameter sweeps with Optuna: metric or objective-component studies, pruning, parallel and remote trials, and a study monitor.",
       "author": {
         "name": "Theta-IDE Team"
@@ -176,6 +198,13 @@
         "hydra_sweeper": "sweeper.py:ThetaOptunaSweeper"
       },
       "releases": {
+        "1.3.2": {
+          "tag": "v1.3.2",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/optuna-1.3.2.zip",
+          "sha256": "12329c55b0a49af2e47b45a82934997ea905351e76fc74e7a91ad59f42da0084",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 26309
+        },
         "1.3.1": {
           "tag": "v1.3.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/optuna-1.3.1.zip",
@@ -190,13 +219,33 @@
           "published_at": "2026-11-16T20:05:22Z",
           "size_bytes": 24579
         }
-      }
+      },
+      "compatibility": {
+        "sdk": ">=3.11,<4"
+      },
+      "references": [
+        {
+          "title": "Optuna: A Next-generation Hyperparameter Optimization Framework",
+          "authors": [
+            "Takuya Akiba",
+            "Shotaro Sano",
+            "Toshihiko Yanase",
+            "Takeru Ohta",
+            "Masanori Koyama"
+          ],
+          "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+          "year": 2019,
+          "doi": "10.1145/3292500.3330701",
+          "pdf": "https://arxiv.org/pdf/1907.10902",
+          "abstract": "The purpose of this study is to introduce new design-criteria for next-generation hyperparameter optimization software. The criteria we propose include (1) define-by-run API that allows users to construct the parameter search space dynamically, (2) efficient implementation of both searching and pruning strategies, and (3) easy-to-setup, versatile architecture that can be deployed for various purposes, ranging from scalable distributed computing to light-weight experiment conducted via interactive interface. In order to prove our point, we will introduce Optuna, an optimization software which is a culmination of our effort in the development of a next generation optimization software. As an optimization software designed with define-by-run principle, Optuna is particularly the first of its kind. We will present the design-techniques that became necessary in the development of the software that meets the above criteria, and demonstrate the power of our new design through experimental results and real world applications. Our software is available under the MIT license (https://github.com/pfnet/optuna/)."
+        }
+      ]
     },
     {
       "id": "pbt",
       "name": "Population-Based Training",
       "kind": "tuner",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Local synchronous population-based training for compatible Theta runners.",
       "storage_version": 3,
       "api_version": 1,
@@ -251,9 +300,16 @@
         "hydra_sweeper": "component.py:Sweeper"
       },
       "compatibility": {
-        "sdk": ">=3.5,<4"
+        "sdk": ">=3.11,<4"
       },
       "releases": {
+        "0.1.1": {
+          "tag": "v0.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/pbt-0.1.1.zip",
+          "sha256": "96918ca0c48a4988fdafb44dcbde8b6e1b5c32d15006adebfdd79cb7c7a6dfe2",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 4529
+        },
         "0.1.0": {
           "tag": "v0.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/pbt-0.1.0.zip",
@@ -265,7 +321,32 @@
       "author": {
         "name": "Theta-IDE Team"
       },
-      "repository": "https://github.com/ThetaIDE/theta-plugins"
+      "repository": "https://github.com/ThetaIDE/theta-plugins",
+      "references": [
+        {
+          "title": "Population Based Training of Neural Networks",
+          "authors": [
+            "Max Jaderberg",
+            "Valentin Dalibard",
+            "Simon Osindero",
+            "Wojciech M. Czarnecki",
+            "Jeff Donahue",
+            "Ali Razavi",
+            "Oriol Vinyals",
+            "Tim Green",
+            "Iain Dunning",
+            "Karen Simonyan",
+            "Chrisantha Fernando",
+            "Koray Kavukcuoglu"
+          ],
+          "venue": "arXiv",
+          "year": 2017,
+          "doi": "10.48550/arXiv.1711.09846",
+          "url": "https://arxiv.org/abs/1711.09846",
+          "pdf": "https://arxiv.org/pdf/1711.09846",
+          "abstract": "Neural networks dominate the modern machine learning landscape, but their training and success still suffer from sensitivity to empirical choices of hyperparameters such as model architecture, loss function, and optimisation algorithm. In this work we present Population Based Training (PBT), a simple asynchronous optimisation algorithm which effectively utilises a fixed computational budget to jointly optimise a population of models and their hyperparameters to maximise performance. Importantly, PBT discovers a schedule of hyperparameter settings rather than following the generally sub-optimal strategy of trying to find a single fixed set to use for the whole course of training. With just a small modification to a typical distributed hyperparameter training framework, our method allows robust and reliable training of models. We demonstrate the effectiveness of PBT on deep reinforcement learning problems, showing faster wall-clock convergence and higher final performance of agents by optimising over a suite of hyperparameters. In addition, we show the same method can be applied to supervised learning for machine translation, where PBT is used to maximise the BLEU score directly, and also to training of Generative Adversarial Networks to maximise the Inception score of generated images. In all cases PBT results in the automatic discovery of hyperparameter schedules and model selection which results in stable training and better final performance."
+        }
+      ]
     }
   ]
 }

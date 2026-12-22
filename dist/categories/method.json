@@ -1,13 +1,13 @@
 {
   "kind": "method",
-  "updated_at": "2026-12-20T23:54:40.705610+00:00",
+  "updated_at": "2026-12-22T18:58:57.499848+00:00",
   "count": 2,
   "components": [
     {
       "id": "d3rlpy-suite",
       "name": "d3rlpy Offline RL Suite",
       "kind": "method",
-      "version": "2.3.1",
+      "version": "2.3.2",
       "description": "Offline RL algorithms (CQL, IQL, TD3+BC, BC) powered by d3rlpy, with Theta models as CQL critics and as the policy of discrete CQL-SAC.",
       "author": "Takuma Seno & d3rlpy Contributors",
       "tags": [
@@ -22,7 +22,7 @@
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
-        "sdk": ">=3.7,<4"
+        "sdk": ">=3.11,<4"
       },
       "dependencies": {
         "pip": [
@@ -634,6 +634,13 @@
       "repository": "https://github.com/takuseno/d3rlpy",
       "license": "MIT",
       "releases": {
+        "2.3.2": {
+          "tag": "v2.3.2",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.3.2.zip",
+          "sha256": "8658cb1947fee996f5bdc3d6b60946e99220e21d5242a49ed1bce2e52cd39c3d",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 21455
+        },
         "2.3.1": {
           "tag": "v2.3.1",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/d3rlpy-suite-2.3.1.zip",
@@ -641,13 +648,95 @@
           "published_at": "2026-12-18T01:51:49Z",
           "size_bytes": 18671
         }
-      }
+      },
+      "references": [
+        {
+          "title": "d3rlpy: An Offline Deep Reinforcement Learning Library",
+          "authors": [
+            "Takuma Seno",
+            "Michita Imai"
+          ],
+          "venue": "Journal of Machine Learning Research",
+          "year": 2022,
+          "doi": "10.48550/arXiv.2111.03788",
+          "url": "https://jmlr.org/papers/v23/22-0017.html",
+          "pdf": "https://jmlr.org/papers/volume23/22-0017/22-0017.pdf",
+          "abstract": "In this paper, we introduce d3rlpy, an open-sourced offline deep reinforcement learning (RL) library for Python. d3rlpy supports a set of offline deep RL algorithms as well as off-policy online algorithms via a fully documented plug-and-play API. To address a reproducibility issue, we conduct a large-scale benchmark with D4RL and Atari 2600 dataset to ensure implementation quality and provide experimental scripts and full tables of results. The d3rlpy source code can be found on GitHub: https://github.com/takuseno/d3rlpy."
+        },
+        {
+          "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+          "authors": [
+            "Aviral Kumar",
+            "Aurick Zhou",
+            "George Tucker",
+            "Sergey Levine"
+          ],
+          "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+          "year": 2020,
+          "doi": "10.48550/arXiv.2006.04779",
+          "url": "https://arxiv.org/abs/2006.04779",
+          "pdf": "https://arxiv.org/pdf/2006.04779",
+          "abstract": "Effectively leveraging large, previously collected datasets in reinforcement learning (RL) is a key challenge for large-scale real-world applications. Offline RL algorithms promise to learn effective policies from previously-collected, static datasets without further interaction. However, in practice, offline RL presents a major challenge, and standard off-policy RL methods can fail due to overestimation of values induced by the distributional shift between the dataset and the learned policy, especially when training on complex and multi-modal data distributions. In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value. We theoretically show that CQL produces a lower bound on the value of the current policy and that it can be incorporated into a policy learning procedure with theoretical improvement guarantees. In practice, CQL augments the standard Bellman error objective with a simple Q-value regularizer which is straightforward to implement on top of existing deep Q-learning and actor-critic implementations. On both discrete and continuous control domains, we show that CQL substantially outperforms existing offline RL methods, often learning policies that attain 2-5 times higher final return, especially when learning from complex and multi-modal data distributions.",
+          "capabilities": [
+            "d3rlpy/cql",
+            "d3rlpy/cql_sac"
+          ]
+        },
+        {
+          "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+          "authors": [
+            "Ilya Kostrikov",
+            "Ashvin Nair",
+            "Sergey Levine"
+          ],
+          "venue": "International Conference on Learning Representations (ICLR)",
+          "year": 2022,
+          "doi": "10.48550/arXiv.2110.06169",
+          "url": "https://arxiv.org/abs/2110.06169",
+          "pdf": "https://arxiv.org/pdf/2110.06169",
+          "abstract": "Offline reinforcement learning requires reconciling two conflicting aims: learning a policy that improves over the behavior policy that collected the dataset, while at the same time minimizing the deviation from the behavior policy so as to avoid errors due to distributional shift. This trade-off is critical, because most current offline reinforcement learning methods need to query the value of unseen actions during training to improve the policy, and therefore need to either constrain these actions to be in-distribution, or else regularize their values. We propose an offline RL method that never needs to evaluate actions outside of the dataset, but still enables the learned policy to improve substantially over the best behavior in the data through generalization. The main insight in our work is that, instead of evaluating unseen actions from the latest policy, we can approximate the policy improvement step implicitly by treating the state value function as a random variable, with randomness determined by the action (while still integrating over the dynamics to avoid excessive optimism), and then taking a state conditional upper expectile of this random variable to estimate the value of the best actions in that state. This leverages the generalization capacity of the function approximator to estimate the value of the best available action at a given state without ever directly querying a Q-function with this unseen action. Our algorithm alternates between fitting this upper expectile value function and backing it up into a Q-function. Then, we extract the policy via advantage-weighted behavioral cloning. We dub our method implicit Q-learning (IQL). IQL demonstrates the state-of-the-art performance on D4RL, a standard benchmark for offline reinforcement learning. We also demonstrate that IQL achieves strong performance fine-tuning using online interaction after offline initialization.",
+          "capabilities": [
+            "d3rlpy/iql"
+          ]
+        },
+        {
+          "title": "A Minimalist Approach to Offline Reinforcement Learning",
+          "authors": [
+            "Scott Fujimoto",
+            "Shixiang Shane Gu"
+          ],
+          "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+          "year": 2021,
+          "doi": "10.48550/arXiv.2106.06860",
+          "url": "https://arxiv.org/abs/2106.06860",
+          "pdf": "https://arxiv.org/pdf/2106.06860",
+          "abstract": "Offline reinforcement learning (RL) defines the task of learning from a fixed batch of data. Due to errors in value estimation from out-of-distribution actions, most offline RL algorithms take the approach of constraining or regularizing the policy with the actions contained in the dataset. Built on pre-existing RL algorithms, modifications to make an RL algorithm work offline comes at the cost of additional complexity. Offline RL algorithms introduce new hyperparameters and often leverage secondary components such as generative models, while adjusting the underlying RL algorithm. In this paper we aim to make a deep RL algorithm work while making minimal changes. We find that we can match the performance of state-of-the-art offline RL algorithms by simply adding a behavior cloning term to the policy update of an online RL algorithm and normalizing the data. The resulting algorithm is a simple to implement and tune baseline, while more than halving the overall run time by removing the additional computational overhead of previous methods.",
+          "capabilities": [
+            "d3rlpy/td3_bc"
+          ]
+        },
+        {
+          "title": "Soft Actor-Critic for Discrete Action Settings",
+          "authors": [
+            "Petros Christodoulou"
+          ],
+          "venue": "arXiv",
+          "year": 2019,
+          "doi": "10.48550/arXiv.1910.07207",
+          "url": "https://arxiv.org/abs/1910.07207",
+          "pdf": "https://arxiv.org/pdf/1910.07207",
+          "abstract": "Soft Actor-Critic is a state-of-the-art reinforcement learning algorithm for continuous action settings that is not applicable to discrete action settings. Many important settings involve discrete actions, however, and so here we derive an alternative version of the Soft Actor-Critic algorithm that is applicable to discrete action settings. We then show that, even without any hyperparameter tuning, it is competitive with the tuned model-free state-of-the-art on a selection of games from the Atari suite.",
+          "capabilities": [
+            "d3rlpy/cql_sac"
+          ]
+        }
+      ]
     },
     {
       "id": "sb3-suite",
       "name": "Stable-Baselines3 Suite",
       "kind": "method",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "description": "Standard reinforcement learning algorithms (PPO, DQN, A2C, SAC) powered by Stable-Baselines3.",
       "author": "DLR-RM & SB3 Contributors",
       "tags": [
@@ -660,7 +749,7 @@
       "storage_version": 3,
       "api_version": 1,
       "compatibility": {
-        "sdk": ">=3.7,<4"
+        "sdk": ">=3.11,<4"
       },
       "dependencies": {
         "pip": [
@@ -1381,6 +1470,13 @@
       "repository": "https://github.com/DLR-RM/stable-baselines3",
       "license": "MIT",
       "releases": {
+        "3.1.1": {
+          "tag": "v3.1.1",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.1.1.zip",
+          "sha256": "85a878ba42c49b8dff7663f705cbc9158e4a033c9d57be1da5bcfc44d790d222",
+          "published_at": "2026-12-22T18:58:27Z",
+          "size_bytes": 37682
+        },
         "3.1.0": {
           "tag": "v3.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/sb3-suite-3.1.0.zip",
@@ -1395,7 +1491,115 @@
           "published_at": "2026-12-18T01:51:49Z",
           "size_bytes": 34353
         }
-      }
+      },
+      "references": [
+        {
+          "title": "Stable-Baselines3: Reliable Reinforcement Learning Implementations",
+          "authors": [
+            "Antonin Raffin",
+            "Ashley Hill",
+            "Adam Gleave",
+            "Anssi Kanervisto",
+            "Maximilian Ernestus",
+            "Noah Dormann"
+          ],
+          "venue": "Journal of Machine Learning Research",
+          "year": 2021,
+          "url": "https://jmlr.org/papers/v22/20-1364.html",
+          "pdf": "https://jmlr.org/papers/volume22/20-1364/20-1364.pdf",
+          "abstract": "Stable-Baselines3 provides open-source implementations of deep reinforcement learning (RL) algorithms in Python. The implementations have been benchmarked against reference codebases, and automated unit tests cover 95% of the code. The algorithms follow a consistent interface and are accompanied by extensive documentation, making it simple to train and compare different RL algorithms. Our documentation, examples, and source-code are available at https://github.com/DLR-RM/stable-baselines3."
+        },
+        {
+          "title": "Proximal Policy Optimization Algorithms",
+          "authors": [
+            "John Schulman",
+            "Filip Wolski",
+            "Prafulla Dhariwal",
+            "Alec Radford",
+            "Oleg Klimov"
+          ],
+          "venue": "arXiv",
+          "year": 2017,
+          "doi": "10.48550/arXiv.1707.06347",
+          "url": "https://arxiv.org/abs/1707.06347",
+          "pdf": "https://arxiv.org/pdf/1707.06347",
+          "abstract": "We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a \"surrogate\" objective function using stochastic gradient ascent. Whereas standard policy gradient methods perform one gradient update per data sample, we propose a novel objective function that enables multiple epochs of minibatch updates. The new methods, which we call proximal policy optimization (PPO), have some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement, more general, and have better sample complexity (empirically). Our experiments test PPO on a collection of benchmark tasks, including simulated robotic locomotion and Atari game playing, and we show that PPO outperforms other online policy gradient methods, and overall strikes a favorable balance between sample complexity, simplicity, and wall-time.",
+          "capabilities": [
+            "sb3/ppo"
+          ]
+        },
+        {
+          "title": "Human-level control through deep reinforcement learning",
+          "authors": [
+            "Volodymyr Mnih",
+            "Koray Kavukcuoglu",
+            "David Silver",
+            "Andrei A. Rusu",
+            "Joel Veness",
+            "Marc G. Bellemare",
+            "Alex Graves",
+            "Martin Riedmiller",
+            "Andreas K. Fidjeland",
+            "Georg Ostrovski",
+            "Stig Petersen",
+            "Charles Beattie",
+            "Amir Sadik",
+            "Ioannis Antonoglou",
+            "Helen King",
+            "Dharshan Kumaran",
+            "Daan Wierstra",
+            "Shane Legg",
+            "Demis Hassabis"
+          ],
+          "venue": "Nature",
+          "year": 2015,
+          "doi": "10.1038/nature14236",
+          "abstract": "The theory of reinforcement learning provides a normative account, deeply rooted in psychological and neuroscientific perspectives on animal behaviour, of how agents may optimize their control of an environment. To use reinforcement learning successfully in situations approaching real-world complexity, however, agents are confronted with a difficult task: they must derive efficient representations of the environment from high-dimensional sensory inputs, and use these to generalize past experience to new situations. Remarkably, humans and other animals seem to solve this problem through a harmonious combination of reinforcement learning and hierarchical sensory processing systems, the former evidenced by a wealth of neural data revealing notable parallels between the phasic signals emitted by dopaminergic neurons and temporal difference reinforcement learning algorithms. While reinforcement learning agents have achieved some successes in a variety of domains, their applicability has previously been limited to domains in which useful features can be handcrafted, or to domains with fully observed, low-dimensional state spaces. Here we use recent advances in training deep neural networks to develop a novel artificial agent, termed a deep Q-network, that can learn successful policies directly from high-dimensional sensory inputs using end-to-end reinforcement learning. We tested this agent on the challenging domain of classic Atari 2600 games. We demonstrate that the deep Q-network agent, receiving only the pixels and the game score as inputs, was able to surpass the performance of all previous algorithms and achieve a level comparable to that of a professional human games tester across a set of 49 games, using the same algorithm, network architecture and hyperparameters. This work bridges the divide between high-dimensional sensory inputs and actions, resulting in the first artificial agent that is capable of learning to excel at a diverse array of challenging tasks.",
+          "capabilities": [
+            "sb3/dqn"
+          ]
+        },
+        {
+          "title": "Asynchronous Methods for Deep Reinforcement Learning",
+          "authors": [
+            "Volodymyr Mnih",
+            "Adri\u00e0 Puigdom\u00e8nech Badia",
+            "Mehdi Mirza",
+            "Alex Graves",
+            "Timothy P. Lillicrap",
+            "Tim Harley",
+            "David Silver",
+            "Koray Kavukcuoglu"
+          ],
+          "venue": "International Conference on Machine Learning (ICML)",
+          "year": 2016,
+          "doi": "10.48550/arXiv.1602.01783",
+          "url": "https://proceedings.mlr.press/v48/mniha16.html",
+          "pdf": "https://proceedings.mlr.press/v48/mniha16.pdf",
+          "abstract": "We propose a conceptually simple and lightweight framework for deep reinforcement learning that uses asynchronous gradient descent for optimization of deep neural network controllers. We present asynchronous variants of four standard reinforcement learning algorithms and show that parallel actor-learners have a stabilizing effect on training allowing all four methods to successfully train neural network controllers. The best performing method, an asynchronous variant of actor-critic, surpasses the current state-of-the-art on the Atari domain while training for half the time on a single multi-core CPU instead of a GPU. Furthermore, we show that asynchronous actor-critic succeeds on a wide variety of continuous motor control problems as well as on a new task of navigating random 3D mazes using a visual input.",
+          "capabilities": [
+            "sb3/a2c"
+          ]
+        },
+        {
+          "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+          "authors": [
+            "Tuomas Haarnoja",
+            "Aurick Zhou",
+            "Pieter Abbeel",
+            "Sergey Levine"
+          ],
+          "venue": "International Conference on Machine Learning (ICML)",
+          "year": 2018,
+          "doi": "10.48550/arXiv.1801.01290",
+          "url": "https://proceedings.mlr.press/v80/haarnoja18b.html",
+          "pdf": "https://proceedings.mlr.press/v80/haarnoja18b/haarnoja18b.pdf",
+          "abstract": "Model-free deep reinforcement learning (RL) algorithms have been demonstrated on a range of challenging decision making and control tasks. However, these methods typically suffer from two major challenges: very high sample complexity and brittle convergence properties, which necessitate meticulous hyperparameter tuning. Both of these challenges severely limit the applicability of such methods to complex, real-world domains. In this paper, we propose soft actor-critic, an off-policy actor-critic deep RL algorithm based on the maximum entropy reinforcement learning framework. In this framework, the actor aims to maximize expected reward while also maximizing entropy. That is, to succeed at the task while acting as randomly as possible. Prior deep RL methods based on this framework have been formulated as Q-learning methods. By combining off-policy updates with a stable stochastic actor-critic formulation, our method achieves state-of-the-art performance on a range of continuous control benchmark tasks, outperforming prior on-policy and off-policy methods. Furthermore, we demonstrate that, in contrast to other off-policy algorithms, our approach is very stable, achieving very similar performance across different random seeds.",
+          "capabilities": [
+            "sb3/sac"
+          ]
+        }
+      ]
     }
   ]
 }
