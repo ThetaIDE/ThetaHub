@@ -105,8 +105,44 @@ is benign. Once merged, the component is available to every ThetaIDE user in the
 
 ---
 
+## Share a settings preset
+
+A settings preset is a ThetaIDE setup as one TOML file: theme, typography, sidebar layout, the plugins
+that are on, hotkeys, editor and panel preferences. Users apply one from **Settings → Workspaces** in
+ThetaIDE, which shows what it changes first and can undo it. Presets are listed in their own feed,
+`dist/presets.json`, apart from components and plugins.
+
+1. In ThetaIDE choose **Settings → Workspaces → Export preset…**, or run
+   `theta preset export my-setup.toml --name "My setup" --description "What it is for"`.
+   Machine settings, such as the backend, the terminal's shell and startup command and remembered
+   file paths, are never exported.
+2. Check it: `theta preset check my-setup.toml`.
+3. Add the file as `presets/<id>-<version>.toml` and a listing as `registry/presets/<id>.json`
+   ([schema](schemas/preset-v1.json)). The listing's `name` must equal the file's `[preset] name`.
+   ```json
+   {
+     "id": "quiet-dark",
+     "name": "Quiet dark",
+     "kind": "preset",
+     "version": "1.0.0",
+     "description": "Nord, editorial type and tmux-style hotkeys.",
+     "author": {"name": "Your Name", "github": "your-username"},
+     "releases": {
+       "1.0.0": {
+         "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/presets/quiet-dark-1.0.0.toml",
+         "sha256": "<shasum -a 256 presets/quiet-dark-1.0.0.toml>"
+       }
+     }
+   }
+   ```
+4. Run `python scripts/validate_manifest.py --check-archives registry/presets/<id>.json` and
+   `python scripts/build_index.py`, then open a pull request. The checks verify the file's hash and run
+   `theta preset check` on it. A new version is a new file and a new release entry; earlier files stay.
+
+---
+
 ## 🛠️ Repository Scripts
 
-- `python scripts/validate_manifest.py`: Checks all manifests for schema conformity, package format 3 and config selectors; `--check-archives` also verifies each current archive's hash and embedded manifest.
-- `python scripts/check_packages.py --ide THETA_IDE REGISTRY_JSON...`: Runs Theta's installer checks on each entry's current archive without installing it. Pull requests run it on every entry they change.
-- `python scripts/build_index.py`: Compiles manifests into `dist/index.json` and `dist/index.min.json`.
+- `python scripts/validate_manifest.py`: Checks all manifests for schema conformity, package format 3 and config selectors, and preset listings; `--check-archives` also verifies each current archive's or preset file's hash and embedded manifest or `[preset]` name.
+- `python scripts/check_packages.py --ide THETA_IDE REGISTRY_JSON...`: Runs Theta's installer checks on each entry's current archive without installing it, and `theta preset check` on each preset's file. Pull requests run it on every entry they change.
+- `python scripts/build_index.py`: Compiles manifests into `dist/index.json` and `dist/index.min.json`, and settings presets into `dist/presets.json`.
