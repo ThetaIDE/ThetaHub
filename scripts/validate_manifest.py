@@ -8,11 +8,15 @@ from pathlib import Path
 from pathlib import PurePosixPath
 import re
 import sys
+import tomllib
 import urllib.request
 from urllib.parse import urlparse
 from zipfile import ZipFile
 
 HUB_PACKAGES = "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/"
+HUB_PRESETS = "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/presets/"
+PRESET_FORMAT = 1
+PRESET_MAX_BYTES = 256 * 1024
 VALID_KINDS = {"plugin", "method", "model", "env", "experiment", "suite", "package", "datamodule", "evaluator",
                "plotter", "tuner", "scheduler"}
 SEMVER_REGEX = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$")
@@ -52,12 +56,89 @@ def release_archive(release: dict) -> bytes:
         return response.read()
 
 
+def is_preset_listing(file_path: Path) -> bool:
+    return file_path.resolve().parent.name == "presets" and file_path.resolve().parent.parent.name == "registry"
+
+
+def preset_file(release: dict) -> bytes:
+    """A preset release's file: from this checkout's presets/ when the Hub hosts it, otherwise downloaded."""
+    url = release.get("url", "")
+    name = Path(urlparse(url).path).name
+    if not name.endswith(".toml"):
+        raise ValueError("A preset release URL must identify a .toml file")
+    if url.startswith(HUB_PRESETS):
+        return (Path(__file__).resolve().parent.parent / "presets" / name).read_bytes()
+    if urlparse(url).scheme != "https":
+        raise ValueError("A preset hosted outside the Hub must be served over https")
+    request = urllib.request.Request(url, headers={"User-Agent": "ThetaHub-Validator/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read(PRESET_MAX_BYTES + 1)
+
+
+def validate_preset_listing(file_path: Path, data: dict, check_archives: bool = False) -> list[str]:
+    """A settings preset: one TOML file a client applies, listed in dist/presets.json apart from packages.
+
+    Theta's own check (`theta preset check`) runs on the file in check_packages.py; this checks the
+    listing and that its current file matches its hash and names itself as the listing does.
+    """
+    errors = [f"Missing required field: '{field}'" for field in
+              ("id", "name", "kind", "version", "description", "author", "releases") if field not in data]
+    if errors:
+        return errors
+    allowed = {"id", "name", "kind", "version", "description", "author", "releases", "tags", "repository", "license"}
+    errors += [f"A preset listing has no field '{field}'" for field in sorted(set(data) - allowed)]
+    if data["kind"] != "preset":
+        errors.append("Listings under registry/presets/ must have kind 'preset'")
+    if not ID_REGEX.match(data["id"]):
+        errors.append(f"Invalid id '{data['id']}': must match ^[a-z0-9][a-z0-9-_]{{1,63}}$")
+    if file_path.stem != data["id"]:
+        errors.append(f"Filename '{file_path.name}' does not match preset id '{data['id']}.json'")
+    if not SEMVER_REGEX.match(data["version"]):
+        errors.append(f"Invalid semver version '{data['version']}': must be like '1.0.0'")
+    if not isinstance(data["name"], str) or not 2 <= len(data["name"]) <= 60:
+        errors.append("'name' must be 2-60 characters")
+    if not isinstance(data["description"], str) or not 10 <= len(data["description"]) <= 250:
+        errors.append("'description' must be 10-250 characters")
+    author = data["author"]
+    if not isinstance(author, (dict, str)) or (isinstance(author, dict) and "name" not in author):
+        errors.append("'author' must be a string or an object with 'name'")
+    releases = data["releases"]
+    if not isinstance(releases, dict) or data["version"] not in releases:
+        return errors + ["'releases' must include an entry for the current version"]
+    for version, release in releases.items():
+        sha = release.get("sha256", "") if isinstance(release, dict) else ""
+        if not isinstance(release, dict) or "url" not in release:
+            errors.append(f"Release '{version}' must contain 'url'")
+        if len(sha) != 64 or not all(c in "0123456789abcdefABCDEF" for c in sha):
+            errors.append(f"Release '{version}' needs its sha256, a 64-character hex string")
+    if check_archives and not errors:
+        release = releases[data["version"]]
+        try:
+            content = preset_file(release)
+            if len(content) > PRESET_MAX_BYTES:
+                raise ValueError(f"The file is larger than {PRESET_MAX_BYTES // 1024} KiB")
+            if hashlib.sha256(content).hexdigest() != release["sha256"].lower():
+                raise ValueError("Current preset file SHA-256 does not match its release entry")
+            header = tomllib.loads(content.decode("utf-8")).get("preset")
+            if not isinstance(header, dict) or header.get("format") != PRESET_FORMAT:
+                raise ValueError(f"The file needs a [preset] table with format = {PRESET_FORMAT}")
+            if header.get("name") != data["name"]:
+                raise ValueError(f"The file's [preset] name {header.get('name')!r} differs from the listing's name")
+        except Exception as exc:
+            errors.append(f"Current preset file is invalid: {exc}")
+    return errors
+
+
 def validate_manifest(file_path: Path, check_urls: bool = False, check_archives: bool = False) -> list[str]:
     errors = []
     try:
         data = json.loads(file_path.read_text(encoding="utf-8"))
     except Exception as exc:
         return [f"JSON Parse Error: {exc}"]
+    if is_preset_listing(file_path):
+        return validate_preset_listing(file_path, data, check_archives=check_archives)
+    if data.get("kind") == "preset":
+        return ["Preset listings belong in registry/presets/"]
 
     # Required fields
     required_fields = ["id", "name", "kind", "version", "description", "author", "repository", "releases",
