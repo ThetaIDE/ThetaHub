@@ -1,6 +1,6 @@
 {
   "kind": "package",
-  "updated_at": "2026-12-25T00:39:41.609746+00:00",
+  "updated_at": "2026-12-25T01:42:09.209111+00:00",
   "count": 5,
   "components": [
     {
@@ -352,8 +352,8 @@
       "id": "wandb",
       "name": "Weights & Biases",
       "kind": "package",
-      "version": "0.1.0",
-      "description": "Send every run's records to Weights & Biases, and browse, open and sync those runs from a panel.",
+      "version": "0.2.0",
+      "description": "Send every run's records to Weights & Biases, and use the W&B site in a panel.",
       "author": "NeSyRL Team",
       "repository": "https://github.com/CameronEgb/theta-plugins",
       "license": "MIT",
@@ -416,7 +416,7 @@
                   "disabled"
                 ],
                 "default": "online",
-                "description": "offline writes the run locally; Sync in the W&B panel uploads it."
+                "description": "offline writes the run locally; the wandb sync command uploads it."
               },
               "log_system": {
                 "type": "boolean",
@@ -441,7 +441,6 @@
         "implementations": [
           "__init__.py",
           "sink.py",
-          "runs.py",
           "panel.py"
         ],
         "resources": [
@@ -451,6 +450,13 @@
       },
       "config_paths": [],
       "releases": {
+        "0.2.0": {
+          "tag": "v0.2.0",
+          "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/wandb-0.2.0.zip",
+          "sha256": "f99067c498766801f8bc81738add50c8001b34a0a1661f11ba4820e195394f50",
+          "published_at": "2026-12-25T01:42:09Z",
+          "size_bytes": 6119
+        },
         "0.1.0": {
           "tag": "v0.1.0",
           "url": "https://raw.githubusercontent.com/ThetaIDE/ThetaHub/main/packages/wandb-0.1.0.zip",
